@@ -11,7 +11,7 @@ describe("transactional templates", () => {
     expect(LISTMONK_TRANSACTIONAL_EMAILS).toHaveLength(
       TRANSACTIONAL_NAMES.length * LOCALES.length,
     );
-    expect(TRANSACTIONAL_NAMES).toHaveLength(12);
+    expect(TRANSACTIONAL_NAMES).toHaveLength(13);
   });
 
   describe.each(LISTMONK_TRANSACTIONAL_EMAILS)(

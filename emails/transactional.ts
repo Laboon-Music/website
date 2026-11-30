@@ -161,6 +161,14 @@ const TEXTS = {
       reasonLabel: "Motif :",
       appeal: `Une question sur cette décision ? Écris-nous à ${v("appealEmail")}.`,
     },
+    account_deleted: {
+      subject: `${v("subjectPrefix")}Ton compte Laboon a été supprimé`,
+      preheader: "Ton compte et ses données ont été supprimés.",
+      title: "Compte supprimé",
+      body: "À ta demande ou après une décision de notre équipe, ton compte Laboon et ses données ont été supprimés. Tes messages restent visibles de leurs destinataires, sans ton nom.",
+      reasonLabel: "Motif :",
+      appeal: `Une question sur cette suppression ? Écris-nous à ${v("appealEmail")}.`,
+    },
   },
   en: {
     confirm_signup: {
@@ -273,6 +281,14 @@ const TEXTS = {
       reasonLabel: "Reason:",
       appeal: `Questions about this decision? Write to us at ${v("appealEmail")}.`,
     },
+    account_deleted: {
+      subject: `${v("subjectPrefix")}Your Laboon account has been deleted`,
+      preheader: "Your account and its data have been deleted.",
+      title: "Account deleted",
+      body: "At your request or following a decision by our team, your Laboon account and its data have been deleted. Your messages remain visible to their recipients, without your name.",
+      reasonLabel: "Reason:",
+      appeal: `Questions about this deletion? Write to us at ${v("appealEmail")}.`,
+    },
   },
 } satisfies Record<Locale, Record<string, Texts>>;
 
@@ -309,6 +325,8 @@ export const TRANSACTIONAL_PARAMS: Record<TransactionalName, string[]> = {
   moderation_suspension_lifted: ["subjectPrefix", "firstName", "reason", "appealEmail"],
   moderation_ban: ["subjectPrefix", "firstName", "reason", "content", "appealEmail"],
   moderation_ban_lifted: ["subjectPrefix", "firstName", "reason", "appealEmail"],
+  // Deletion of the account by an admin (api#508): `reason` is admin text, `appealEmail` is shown as text only.
+  account_deleted: ["subjectPrefix", "firstName", "reason", "appealEmail"],
 };
 
 export function transactional(name: TransactionalName, locale: Locale): string {
