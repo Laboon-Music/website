@@ -11,6 +11,7 @@
 | moderation_suspension.fr | {{ .Tx.Data.subjectPrefix }}Ton compte Laboon est suspendu |
 | moderation_suspension_lifted.fr | {{ .Tx.Data.subjectPrefix }}La suspension de ton compte Laboon est levée |
 | moderation_ban.fr | {{ .Tx.Data.subjectPrefix }}Ton compte Laboon a été fermé |
+| moderation_ban_lifted.fr | {{ .Tx.Data.subjectPrefix }}Ton compte Laboon est rétabli |
 | confirm_signup.en | Confirm your Laboon email address |
 | account_exists.en | You already have a Laboon account |
 | password_reset.en | Reset your Laboon password |
@@ -22,3 +23,4 @@
 | moderation_suspension.en | {{ .Tx.Data.subjectPrefix }}Your Laboon account is suspended |
 | moderation_suspension_lifted.en | {{ .Tx.Data.subjectPrefix }}The suspension of your Laboon account is lifted |
 | moderation_ban.en | {{ .Tx.Data.subjectPrefix }}Your Laboon account has been closed |
+| moderation_ban_lifted.en | {{ .Tx.Data.subjectPrefix }}Your Laboon account has been restored |
