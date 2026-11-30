@@ -153,6 +153,14 @@ const TEXTS = {
       contentLabel: "Contenu concerné :",
       appeal: `Tu peux contester cette décision en écrivant à ${v("appealEmail")}.`,
     },
+    moderation_ban_lifted: {
+      subject: `${v("subjectPrefix")}Ton compte Laboon est rétabli`,
+      preheader: "Tu peux de nouveau te connecter à ton compte.",
+      title: "Compte rétabli",
+      body: "Après un nouvel examen de notre équipe de modération, la fermeture de ton compte Laboon est levée. Tu peux te reconnecter, et ton profil et tes annonces sont de nouveau visibles. Les groupes que tu as quittés à la fermeture ne sont pas restaurés.",
+      reasonLabel: "Motif :",
+      appeal: `Une question sur cette décision ? Écris-nous à ${v("appealEmail")}.`,
+    },
   },
   en: {
     confirm_signup: {
@@ -257,6 +265,14 @@ const TEXTS = {
       contentLabel: "Content concerned:",
       appeal: `You can contest this decision by writing to ${v("appealEmail")}.`,
     },
+    moderation_ban_lifted: {
+      subject: `${v("subjectPrefix")}Your Laboon account has been restored`,
+      preheader: "You can sign in to your account again.",
+      title: "Account restored",
+      body: "After a new review by our moderation team, the closure of your Laboon account has been lifted. You can sign in again, and your profile and ads are visible again. The bands you left when the account was closed are not restored.",
+      reasonLabel: "Reason:",
+      appeal: `Questions about this decision? Write to us at ${v("appealEmail")}.`,
+    },
   },
 } satisfies Record<Locale, Record<string, Texts>>;
 
@@ -292,6 +308,7 @@ export const TRANSACTIONAL_PARAMS: Record<TransactionalName, string[]> = {
   ],
   moderation_suspension_lifted: ["subjectPrefix", "firstName", "reason", "appealEmail"],
   moderation_ban: ["subjectPrefix", "firstName", "reason", "content", "appealEmail"],
+  moderation_ban_lifted: ["subjectPrefix", "firstName", "reason", "appealEmail"],
 };
 
 export function transactional(name: TransactionalName, locale: Locale): string {

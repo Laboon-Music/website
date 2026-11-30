@@ -11,7 +11,7 @@ describe("transactional templates", () => {
     expect(LISTMONK_TRANSACTIONAL_EMAILS).toHaveLength(
       TRANSACTIONAL_NAMES.length * LOCALES.length,
     );
-    expect(TRANSACTIONAL_NAMES).toHaveLength(11);
+    expect(TRANSACTIONAL_NAMES).toHaveLength(12);
   });
 
   describe.each(LISTMONK_TRANSACTIONAL_EMAILS)(
@@ -67,8 +67,8 @@ describe("transactional templates", () => {
       e.name.startsWith("moderation_"),
     );
 
-    it("covers the four sanction e-mails in both languages", () => {
-      expect(moderation).toHaveLength(8);
+    it("covers the five sanction e-mails in both languages", () => {
+      expect(moderation).toHaveLength(10);
     });
 
     it.each(moderation)(
@@ -88,11 +88,11 @@ describe("transactional templates", () => {
       },
     );
 
-    it("shows the end date of a suspension and no content for a lifted one", () => {
+    it("shows the end date of a suspension and no content for a lifted sanction", () => {
       for (const e of moderation) {
         const has = (x: string) => e.html.includes(`{{ .Tx.Data.${x} }}`);
         expect(has("untilDate")).toBe(e.name === "moderation_suspension");
-        expect(has("content")).toBe(e.name !== "moderation_suspension_lifted");
+        expect(has("content")).toBe(!e.name.endsWith("_lifted"));
       }
     });
   });
