@@ -14,6 +14,7 @@ readable in **light and dark mode** and on **phones**. French (informal "tu") an
 | Contact form message | `emails/dist/listmonk/contact-message.html`                                                                                | Message from the contact form to the team                                                                                                                              |
 | Report alert         | `emails/dist/listmonk/report-alert.html`                                                                                   | Laboon API alert to the team for each new report (api#334), French only                                                                                                |
 | Support report       | `emails/dist/listmonk/support-report.html`                                                                                 | Laboon API: message a user sends to the team from the app, "Signaler un problème" (api#362), French only                                                               |
+| Admin access         | `emails/dist/listmonk/admin-access-{changed,alert}.html`                                                                   | Laboon API, when an owner disables, re-enables, removes an admin or changes their role (epic .github#24): to the admin, and an alert to every owner, French only        |
 | App auth mails       | `public/emails/auth/{confirmation,recovery,email_change}.html`                                                             | Sign-up confirmation, password reset, e-mail change, sent by the app's auth server (GoTrue)                                                                            |
 
 See [Put it in listmonk](#put-it-in-listmonk).
@@ -52,6 +53,7 @@ The website's newsletter signup and contact form send through listmonk ([listmon
 | `transactional/<email>.fr.html` / `.en.html` | _Campaigns → Templates_ → type **Transactional**, subject from `transactional/subjects.md`                                                                                   |
 | `report-alert.html`                          | _Campaigns → Templates_ → type **Transactional** `report_alert.fr`, subject in `emails/report-alert.ts`; its ID goes in the API (`LISTMONK_TEMPLATES`, `docs/emails.md`)     |
 | `support-report.html`                        | _Campaigns → Templates_ → type **Transactional** `support_report.fr`, subject in `emails/support-report.ts`; its ID goes in the API (`LISTMONK_TEMPLATES`, `docs/emails.md`) |
+| `admin-access-*.html`                        | _Campaigns → Templates_ → type **Transactional** `admin_access_changed.fr` / `admin_access_alert.fr`, subjects in `emails/admin-access.ts`; their IDs go in the API (`LISTMONK_TEMPLATES`) |
 
 - **`legal_change` variables** (exactly these, all in `TRANSACTIONAL_PARAMS`): `subjectPrefix` (first thing of the subject,
   e.g. the environment tag), `firstName`, `documentTitle`, `summary` (admin text, shown as escaped text with its line breaks,
