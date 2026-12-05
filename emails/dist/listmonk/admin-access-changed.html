@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr">
+<body style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#000873;">
+<p>Bonjour {{ .Tx.Data.firstName }},</p>
+<p>{{ if eq .Tx.Data.action "disabled" }}Ton accès administrateur Laboon a été désactivé par {{ .Tx.Data.actorName }}. Par sécurité, tes sessions ont été fermées et tu vas recevoir un e-mail pour changer ton mot de passe. Ton accès pourra être réactivé une fois le mot de passe changé.{{ else if eq .Tx.Data.action "enabled" }}Ton accès administrateur Laboon a été réactivé par {{ .Tx.Data.actorName }}.{{ else if eq .Tx.Data.action "revoked" }}Ton accès administrateur Laboon a été retiré par {{ .Tx.Data.actorName }}. Ton compte Laboon reste actif.{{ else if eq .Tx.Data.action "role_changed" }}Ton rôle administrateur Laboon est passé de {{ if eq .Tx.Data.oldRole "owner" }}propriétaire{{ else if eq .Tx.Data.oldRole "admin" }}admin{{ else if eq .Tx.Data.oldRole "moderator" }}modérateur{{ else if eq .Tx.Data.oldRole "support" }}support{{ end }} à {{ if eq .Tx.Data.newRole "owner" }}propriétaire{{ else if eq .Tx.Data.newRole "admin" }}admin{{ else if eq .Tx.Data.newRole "moderator" }}modérateur{{ else if eq .Tx.Data.newRole "support" }}support{{ end }}, par {{ .Tx.Data.actorName }}.{{ end }}</p>
+{{ if .Tx.Data.reason }}<p><strong>Motif :</strong> {{ .Tx.Data.reason }}</p>{{ end }}
+<p><strong>Date :</strong> {{ .Tx.Data.at }}</p>
+<hr>
+<p>Si tu n’es pas à l’origine de ce changement ou si quelque chose te semble anormal, préviens un propriétaire.</p>
+</body>
+</html>
