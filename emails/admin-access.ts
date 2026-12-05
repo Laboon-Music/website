@@ -10,7 +10,12 @@
 import { LISTMONK } from "./syntax.ts";
 
 /** What happened to the admin's access, as sent by the API in `action`. */
-export const ADMIN_ACCESS_ACTIONS = ["disabled", "enabled", "revoked", "role_changed"] as const;
+export const ADMIN_ACCESS_ACTIONS = [
+  "disabled",
+  "enabled",
+  "revoked",
+  "role_changed",
+] as const;
 
 /** The four fixed admin roles (api#544), as sent by the API in `oldRole` / `newRole`. */
 export const ADMIN_ROLES = {
@@ -52,7 +57,10 @@ const data = (param: Param) => `.Tx.Data.${param}`;
 /** `{{ if eq .Tx.Data.<param> "a" }}A{{ else if … }}…{{ end }}` over a code → text map. */
 const select = (param: Param, labels: Record<string, string>) =>
   Object.entries(labels)
-    .map(([code, text], i) => `{{ ${i === 0 ? "if" : "else if"} eq ${data(param)} "${code}" }}${text}`)
+    .map(
+      ([code, text], i) =>
+        `{{ ${i === 0 ? "if" : "else if"} eq ${data(param)} "${code}" }}${text}`,
+    )
     .join("") + "{{ end }}";
 
 const role = (param: "oldRole" | "newRole") => select(param, ADMIN_ROLES);

@@ -43,7 +43,9 @@ describe("admin access templates (listmonk, epic .github#24)", () => {
 
   it("start the subject with the environment prefix", () => {
     for (const { subject } of templates)
-      expect(subject.startsWith("{{ .Tx.Data.subjectPrefix }}[Admin Laboon] ")).toBe(true);
+      expect(subject.startsWith("{{ .Tx.Data.subjectPrefix }}[Admin Laboon] ")).toBe(
+        true,
+      );
   });
 
   it("use exactly the variables the API sends", () => {
