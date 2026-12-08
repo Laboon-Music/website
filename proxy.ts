@@ -21,7 +21,11 @@ export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
   const { locale, path } = splitLocale(pathname);
 
-  // `/fr/...` is the same page as `/...`: one address per page.
+  // `/fr/...` is the same page as `/...`: one address per page. Except the
+  // share image: Next.js links it as `/fr/opengraph-image?…` and some apps
+  // (WhatsApp, LinkedIn) do not follow a redirect to fetch it.
+  if (locale === DEFAULT_LOCALE && path === "/opengraph-image")
+    return NextResponse.next();
   if (locale === DEFAULT_LOCALE) {
     const url = request.nextUrl.clone();
     url.pathname = path;

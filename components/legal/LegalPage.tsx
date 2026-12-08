@@ -6,7 +6,7 @@ import { BackLink, TextLink } from "@/components/ui";
 import { getContent } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { fetchLegalInForce, type LegalVersion } from "@/lib/legal-api";
-import { alternatesFor, NOINDEX } from "@/lib/page-metadata";
+import { NOINDEX, pageMetadata } from "@/lib/page-metadata";
 import { LegalArticle } from "./LegalArticle";
 
 /**
@@ -47,7 +47,7 @@ export function LegalPageShell({ children }: { children: ReactNode }) {
 /** Metadata of the public page of a legal document (title from the API, hreflang). */
 export async function legalMetadata(locale: Locale, slug: string): Promise<Metadata> {
   const doc = await loadInForce(locale, slug);
-  return { title: titleOf(doc), alternates: alternatesFor(locale, `/${slug}`) };
+  return pageMetadata(locale, `/${slug}`, { title: titleOf(doc) });
 }
 
 /** Public page of a legal document, e.g. `<LegalPage locale="en" slug="cgu" />`. */

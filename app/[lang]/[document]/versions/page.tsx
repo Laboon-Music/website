@@ -10,7 +10,7 @@ import { fmt } from "@/lib/i18n";
 import { fetchLegalVersions } from "@/lib/legal-api";
 import { LEGAL_SLUGS } from "@/lib/legal-slugs";
 import { resolveLocale } from "@/lib/locale-params";
-import { alternatesFor } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 
 /**
  * History of a public legal document (`/cgu/versions`, `/en/cgu/versions`): the
@@ -41,13 +41,12 @@ async function load({ params }: Params) {
 export async function generateMetadata(props: Params): Promise<Metadata> {
   const { locale, slug, versions } = await load(props);
   const { ui, site } = getContent(locale);
-  return {
+  return pageMetadata(locale, `/${slug}/versions`, {
     title: fmt(ui.legal.versionsMetaTitle, {
       title: historyTitle(versions),
       site: site.name,
     }),
-    alternates: alternatesFor(locale, `/${slug}/versions`),
-  };
+  });
 }
 
 export default async function Page(props: Params) {
