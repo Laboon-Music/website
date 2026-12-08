@@ -11,7 +11,7 @@ describe("transactional templates", () => {
     expect(LISTMONK_TRANSACTIONAL_EMAILS).toHaveLength(
       TRANSACTIONAL_NAMES.length * LOCALES.length,
     );
-    expect(TRANSACTIONAL_NAMES).toHaveLength(13);
+    expect(TRANSACTIONAL_NAMES).toHaveLength(14);
   });
 
   describe.each(LISTMONK_TRANSACTIONAL_EMAILS)(
@@ -94,6 +94,26 @@ describe("transactional templates", () => {
         expect(has("untilDate")).toBe(e.name === "moderation_suspension");
         expect(has("content")).toBe(!e.name.endsWith("_lifted"));
       }
+    });
+  });
+
+  describe("venue_claim_code", () => {
+    const claim = LISTMONK_TRANSACTIONAL_EMAILS.filter(
+      (e) => e.name === "venue_claim_code",
+    );
+
+    it.each(claim)(
+      "$name ($locale) shows the code as text, with no link, and a subject with the prefix",
+      ({ subject, html }) => {
+        expect(subject.startsWith("{{ .Tx.Data.subjectPrefix }}")).toBe(true);
+        expect(html).toContain(">{{ .Tx.Data.code }}</p>");
+        expect(html).not.toMatch(/="[^"]*\{\{[^"]*"/);
+      },
+    );
+
+    it("speaks to the user with tu, never vous", () => {
+      const fr = claim.find((e) => e.locale === "fr")!;
+      expect(fr.html).not.toMatch(/\b(vous|votre|vos)\b/i);
     });
   });
 

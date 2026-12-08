@@ -31,6 +31,8 @@ type Texts = {
   ignore?: string;
   warningLead?: string;
   warning?: string;
+  /** Venue claim: the e-mail shows the one-time `code` in a large block, no link. */
+  code?: boolean;
 };
 
 const COMMON = {
@@ -169,6 +171,16 @@ const TEXTS = {
       reasonLabel: "Motif :",
       appeal: `Une question sur cette suppression ? Écris-nous à ${v("appealEmail")}.`,
     },
+    venue_claim_code: {
+      subject: `${v("subjectPrefix")}Ton code pour revendiquer ${v("venueName")} sur Laboon`,
+      preheader: "Saisis ce code dans l’application pour confirmer ton adresse.",
+      title: "Revendiquer ton lieu",
+      body: `Tu as demandé à revendiquer la fiche de « ${v("venueName")} » sur Laboon. Pour confirmer que cette adresse est bien celle du lieu, saisis ce code dans l’application :`,
+      code: true,
+      expiry: `Ce code est valable ${v("expiresIn")} et ne sert qu’une fois.`,
+      ignore:
+        "Si tu n’es pas à l’origine de cette demande, ignore cet email : personne ne peut revendiquer la fiche sans ce code.",
+    },
   },
   en: {
     confirm_signup: {
@@ -289,6 +301,16 @@ const TEXTS = {
       reasonLabel: "Reason:",
       appeal: `Questions about this deletion? Write to us at ${v("appealEmail")}.`,
     },
+    venue_claim_code: {
+      subject: `${v("subjectPrefix")}Your code to claim ${v("venueName")} on Laboon`,
+      preheader: "Enter this code in the app to confirm your address.",
+      title: "Claim your venue",
+      body: `You asked to claim the page of “${v("venueName")}” on Laboon. To confirm that this address belongs to the venue, enter this code in the app:`,
+      code: true,
+      expiry: `This code is valid for ${v("expiresIn")} and can be used only once.`,
+      ignore:
+        "If you did not ask for this, you can ignore this email: nobody can claim the page without this code.",
+    },
   },
 } satisfies Record<Locale, Record<string, Texts>>;
 
@@ -327,6 +349,9 @@ export const TRANSACTIONAL_PARAMS: Record<TransactionalName, string[]> = {
   moderation_ban_lifted: ["subjectPrefix", "firstName", "reason", "appealEmail"],
   // Deletion of the account by an admin (api#508): `reason` is admin text, `appealEmail` is shown as text only.
   account_deleted: ["subjectPrefix", "firstName", "reason", "appealEmail"],
+  // Claim of a venue by an address on its website domain (api#672): `code` is the one-time code, shown as text only (no
+  // link), `venueName` the public name of the venue, `expiresIn` written by the API in the language of the e-mail.
+  venue_claim_code: ["subjectPrefix", "firstName", "venueName", "code", "expiresIn"],
 };
 
 export function transactional(name: TransactionalName, locale: Locale): string {
@@ -363,6 +388,12 @@ export function transactional(name: TransactionalName, locale: Locale): string {
       : []),
     ...(t.appeal ? [p(t.appeal)] : []),
   ];
+  const codeBlock = t.code
+    ? [
+        `<p class="tx" style="${STYLE.text}font-size:32px;line-height:40px;font-weight:700;letter-spacing:8px;margin:0 0 20px;">${v("code")}</p>`,
+        ...(t.expiry ? [small(t.expiry)] : []),
+      ]
+    : [];
   const warning = t.warningLead
     ? [p(`<strong>${t.warningLead}</strong>${t.warning}`)]
     : [];
@@ -376,6 +407,7 @@ export function transactional(name: TransactionalName, locale: Locale): string {
         p(t.body),
         ...summary,
         ...moderation,
+        ...codeBlock,
         ...action,
         ...(t.notice ? [p(t.notice)] : []),
         ...(t.ignore ? [small(t.ignore)] : []),
