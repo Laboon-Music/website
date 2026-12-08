@@ -24,6 +24,13 @@ describe("language routing", () => {
     expect(run("/fr").headers.get("location")).toBe("https://www.laboon-app.com/");
   });
 
+  it("serves the French share image at the address Next.js links it to (no redirect)", () => {
+    const res = run("/fr/opengraph-image?d4fe9aa7d7085197");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-middleware-next")).toBe("1");
+    expect(rewrittenTo(res)).toBeNull();
+  });
+
   it("never redirects by browser language or country", () => {
     const res = proxy(
       new NextRequest("https://www.laboon-app.com/", {

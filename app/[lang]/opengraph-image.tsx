@@ -1,12 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { SHARE_IMAGE_SIZE } from "@/lib/page-metadata";
 
 // Social share image (Facebook, Instagram, WhatsApp, Discord, X…): the blue Laboon logo on a
 // white background, generated at build time from `public/brand/wordmark.svg`. Same image in
 // every language. See docs/features/seo.md.
 
-export const size = { width: 1200, height: 630 };
+export const size = SHARE_IMAGE_SIZE;
 export const contentType = "image/png";
 
 // The wordmark is 510 × 132.

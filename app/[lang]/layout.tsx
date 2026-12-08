@@ -6,6 +6,7 @@ import { BackToTop } from "@/components/layout/BackToTop";
 import { getContent } from "@/content";
 import { LOCALES } from "@/lib/i18n";
 import { resolveLocale, type LangParams } from "@/lib/locale-params";
+import { baseOpenGraph } from "@/lib/page-metadata";
 import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 
@@ -37,12 +38,9 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
     description: site.description,
     keywords: site.keywords,
     openGraph: {
+      ...baseOpenGraph(locale),
       title: site.shareTitle,
       description: site.description,
-      type: "website",
-      locale: locale === "fr" ? "fr_FR" : "en_GB",
-      alternateLocale: locale === "fr" ? ["en_GB"] : ["fr_FR"],
-      siteName: site.name,
     },
     twitter: {
       card: "summary_large_image",

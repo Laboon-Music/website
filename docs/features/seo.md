@@ -2,9 +2,27 @@
 
 ## Metadata
 
-`app/[lang]/layout.tsx` defines the default title, description, keywords, Open Graph
-(`fr_FR`) and Twitter card, with `metadataBase = SITE_URL`. Pages override
-`title` (and `description` when useful).
+`app/[lang]/layout.tsx` defines the default title, description, keywords, Open Graph and
+Twitter card, with `metadataBase = SITE_URL`.
+
+Every **indexable** page builds its metadata with `pageMetadata(locale, path, { title?, description? })`
+(`lib/page-metadata.ts`): canonical + hreflang alternates, and its share texts (`og:title`,
+`og:description`, `og:url`, X card). Without texts it keeps the site's title and description
+(home page). Next.js replaces a parent's `openGraph` / `twitter` object as a whole, so the
+helper always returns them complete (site name, language, card type). Non-indexable pages use
+`robots: NOINDEX`.
+
+## Structured data (schema.org)
+
+On the home page only:
+
+- `Organization` + `WebSite` — `homeStructuredData()` in `lib/structured-data.ts`. The logo is
+  `app/icon.png` (`/icon.png`). The `WebSite` URL is always the domain root: Google reads the
+  site name shown above results only there.
+- `FAQPage` — `components/faq/FaqJsonLd.tsx`, built from `content/<lang>/faq.ts`.
+
+Check them with Google's [Rich Results Test](https://search.google.com/test/rich-results)
+(production only).
 
 ## Share image (Open Graph)
 
@@ -12,6 +30,12 @@
 (`public/brand/wordmark.svg`) centred on white, same image in both languages — used by Facebook,
 Instagram, WhatsApp, Discord, X… The tags point to `SITE_URL` (production): on staging a link
 preview stays empty until the site is released to production.
+
+Next.js drops this file from pages that set their own `openGraph`, so `pageMetadata()` links
+it explicitly (`/opengraph-image`, `/en/opengraph-image`). Pages that keep the layout's
+defaults (non-indexable ones) get Next.js's own link, `/fr/opengraph-image?…` in French:
+`proxy.ts` serves that address as is instead of redirecting it to `/…` like every other `/fr`
+URL, because some apps (WhatsApp, LinkedIn) do not follow a redirect to fetch an image.
 
 ## robots.txt (`app/robots.ts` → `robotsFor()` in `lib/site.ts`)
 
@@ -33,4 +57,5 @@ Domain property `laboon-app.com` verified by DNS TXT — steps in
 
 ## Tests
 
-`lib/site.test.ts`, `app/sitemap.test.ts`.
+`lib/site.test.ts`, `app/sitemap.test.ts`, `lib/page-metadata.test.ts`,
+`lib/structured-data.test.ts`, `proxy.test.ts` (share image).

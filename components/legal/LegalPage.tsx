@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { PageShell } from "@/components/layout";
 import { BackLink } from "@/components/ui";
 import type { Locale } from "@/lib/i18n";
-import { alternatesFor } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 import { getLegalDoc, type LegalSlug } from "./registry";
 
 /**
@@ -21,12 +21,11 @@ export function LegalPageShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** Metadata of the public page of a legal document (title from the registry, hreflang). */
+/** Metadata of the public page of a legal document (title from the registry, hreflang, share texts). */
 export function legalMetadata(locale: Locale, slug: LegalSlug): Metadata {
-  return {
+  return pageMetadata(locale, `/${slug}`, {
     title: getLegalDoc(locale, slug).entry.metaTitle,
-    alternates: alternatesFor(locale, `/${slug}`),
-  };
+  });
 }
 
 /** Full public page of a legal document, e.g. `<LegalPage locale="en" slug="cgu" />`. */
