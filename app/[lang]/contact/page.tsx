@@ -5,16 +5,15 @@ import SocialLinks from "@/components/social/SocialLinks";
 import { Lede, PageTitle } from "@/components/ui";
 import { getContent } from "@/content";
 import { resolveLocale, type LangParams } from "@/lib/locale-params";
-import { alternatesFor } from "@/lib/page-metadata";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
   const { contact } = getContent(locale).ui;
-  return {
+  return pageMetadata(locale, "/contact", {
     title: contact.metaTitle,
     description: contact.metaDescription,
-    alternates: alternatesFor(locale, "/contact"),
-  };
+  });
 }
 
 export default async function ContactPage({ params }: LangParams) {
