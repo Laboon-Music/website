@@ -12,7 +12,11 @@ import SignupForm from "./SignupForm";
 vi.mock("@/lib/analytics", () => ({ trackEvent: vi.fn() }));
 
 const push = vi.hoisted(() => vi.fn());
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+const pathname = vi.hoisted(() => ({ value: "/" }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push }),
+  usePathname: () => pathname.value,
+}));
 
 describe("SignupForm", () => {
   it("submits the email, the chosen lists and the anti-bot fields", async () => {
@@ -29,6 +33,7 @@ describe("SignupForm", () => {
       email: "jane@example.com",
       wantsLaunch: true,
       wantsBeta: true,
+      page: "/",
       website: "",
       turnstileToken: "",
       elapsedMs: expect.any(Number),
@@ -42,6 +47,7 @@ describe("SignupForm", () => {
     expect(trackEvent).toHaveBeenCalledWith("signup_submitted", {
       launch: true,
       beta: true,
+      page: "/",
     });
   });
 
@@ -84,6 +90,17 @@ describe("SignupForm", () => {
     await user.type(screen.getByLabelText("Your e-mail"), "jane@example.com");
     await user.click(screen.getByRole("button", { name: "Sign up" }));
     await waitFor(() => expect(push).toHaveBeenCalledWith("/en/inscription-envoyee"));
+  });
+
+  it("sends the page it sits on, without the language prefix", async () => {
+    pathname.value = "/en/trouver-des-musiciens/batteur";
+    const fetchMock = mockFetch(200, { ok: true });
+    const user = userEvent.setup();
+    render(<SignupForm texts={HOME_CONTENT.signup} />);
+    await user.type(screen.getByLabelText("Ton e-mail"), "jane@example.com");
+    await user.click(screen.getByRole("button", { name: "M’inscrire" }));
+    expect(sentJson(fetchMock).page).toBe("/trouver-des-musiciens/batteur");
+    pathname.value = "/";
   });
 
   it("tells an empty or wrong e-mail at once, without calling the API or showing a spinner", async () => {

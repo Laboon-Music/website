@@ -13,11 +13,11 @@
 Sent with `trackEvent()` (`lib/analytics.ts`, the only place event names are
 defined):
 
-| Event              | Sent when                                                               | Properties                  |
-| ------------------ | ----------------------------------------------------------------------- | --------------------------- |
-| `signup_submitted` | Signup form accepted (confirmation email sent)                          | `launch`, `beta` (booleans) |
-| `signup_confirmed` | Visitor lands on `/inscription-confirmee` after clicking the email link | —                           |
-| `contact_sent`     | Contact message sent                                                    | `subject`                   |
+| Event              | Sent when                                                               | Properties                                                  |
+| ------------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `signup_submitted` | Signup form accepted (confirmation email sent)                          | `launch`, `beta` (booleans), `page` (path without language) |
+| `signup_confirmed` | Visitor lands on `/inscription-confirmee` after clicking the email link | —                                                           |
+| `contact_sent`     | Contact message sent                                                    | `subject`                                                   |
 
 Funnel: page views of `/` → `signup_submitted` → `signup_confirmed`.
 No personal data is ever sent in events.

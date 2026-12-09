@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import Turnstile from "@/components/antibot/Turnstile";
 import { Button, Checkbox, FormError, Honeypot, Input, TextLink } from "@/components/ui";
@@ -9,6 +9,7 @@ import type { HOME_CONTENT } from "@/content/fr/home";
 import { useProtectedForm } from "@/hooks/useProtectedForm";
 import { trackEvent } from "@/lib/analytics";
 import { localePath } from "@/lib/i18n";
+import { signupPage } from "@/lib/newsletter";
 import { isValidEmail } from "@/lib/validation";
 
 // Newsletter signup (launch and/or beta lists), drawn for the blue areas of the
@@ -24,6 +25,7 @@ export default function SignupForm({
   const ui = useUi();
   const locale = useLocale();
   const router = useRouter();
+  const page = signupPage(usePathname()) ?? "/";
   const [email, setEmail] = useState("");
   const [wantsLaunch, setWantsLaunch] = useState(true);
   const [wantsBeta, setWantsBeta] = useState(false);
@@ -43,8 +45,8 @@ export default function SignupForm({
       return;
     }
     if (!wantsLaunch && !wantsBeta) return form.fail(ui.errors.noList);
-    if (await form.submit({ email, wantsLaunch, wantsBeta })) {
-      trackEvent("signup_submitted", { launch: wantsLaunch, beta: wantsBeta });
+    if (await form.submit({ email, wantsLaunch, wantsBeta, page })) {
+      trackEvent("signup_submitted", { launch: wantsLaunch, beta: wantsBeta, page });
       // The confirmation lives on its own page. The form stays (button in loading state)
       // until the navigation completes.
       router.push(localePath(locale, "/inscription-envoyee"));
