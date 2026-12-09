@@ -124,6 +124,22 @@ describe("POST /api/subscribe — new subscriber", () => {
     expect(sentJson(fetchMock).lists).toEqual([8]);
   });
 
+  it("records the page the signup comes from", async () => {
+    const fetchMock = mockFetch(200);
+    await post({ ...valid, page: "/guides/monter-un-groupe" });
+    expect(sentJson(fetchMock).attribs).toEqual({
+      language: "fr",
+      source: "landing",
+      page: "/guides/monter-un-groupe",
+    });
+  });
+
+  it("drops a page that is not a plain site path", async () => {
+    const fetchMock = mockFetch(200);
+    await post({ ...valid, page: "<script>alert(1)</script>" });
+    expect(sentJson(fetchMock).attribs).toEqual({ language: "fr", source: "landing" });
+  });
+
   it("records English visitors so the opt-in e-mail is in English", async () => {
     const fetchMock = mockFetch(200);
     await post({ ...valid, locale: "en" });

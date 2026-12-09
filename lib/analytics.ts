@@ -7,7 +7,7 @@ import { track } from "@vercel/analytics";
 
 type Events = {
   /** Signup form accepted (confirmation email sent). */
-  signup_submitted: { launch: boolean; beta: boolean };
+  signup_submitted: { launch: boolean; beta: boolean; page: string };
   /** Visitor clicked the double opt-in link (landed on /inscription-confirmee). */
   signup_confirmed: Record<string, never>;
   /** Contact message sent. */
