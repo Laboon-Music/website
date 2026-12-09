@@ -39,6 +39,7 @@ link association files).
 | Account links (password reset, e-mail confirmation) | `/reset-password`, `/confirm-email`                                                 | [account-links.md](features/account-links.md)         |
 | Deep links (iOS / Android)                          | `/.well-known/*`                                                                    | [deep-links.md](features/deep-links.md)               |
 | Instrument pages (SEO guides "Trouver un batteur"…) | `/trouver-des-musiciens`, `/trouver-des-musiciens/[instrument]`                     | [instrument-pages.md](features/instrument-pages.md)   |
+| Guides for musicians ("Comment monter un groupe"…)  | `/guides`, `/guides/[guide]`                                                        | [guides.md](features/guides.md)                       |
 | SEO (robots, sitemap, metadata)                     | `/robots.txt`, `/sitemap.xml`                                                       | [seo.md](features/seo.md)                             |
 | Analytics & conversion events                       | all pages                                                                           | [analytics.md](features/analytics.md)                 |
 | Monitoring & alerting (Sentry)                      | server                                                                              | [monitoring.md](features/monitoring.md)               |

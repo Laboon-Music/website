@@ -1,9 +1,9 @@
 // Page "Trouver un percussionniste" (/trouver-des-musiciens/percussionniste).
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const PERCUSSIONIST: InstrumentPageContent = {
+export const PERCUSSIONIST: GuidePageContent = {
   linkLabel: "Trouver un percussionniste",
   summary:
     "Congas, cajón, djembé : le rythme qui fait danser, en acoustique comme en groupe.",

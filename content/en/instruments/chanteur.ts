@@ -1,9 +1,9 @@
 // "Find a singer" page (/en/trouver-des-musiciens/chanteur). Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const SINGER: InstrumentPageContent = {
+export const SINGER: GuidePageContent = {
   linkLabel: "Find a singer",
   summary: "The voice is the band’s identity: find the one who’ll carry your songs.",
   metaTitle: "Find a singer near you — Laboon",

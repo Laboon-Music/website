@@ -31,7 +31,7 @@ dynamic segment (`app/[lang]/[document]`). Every page is built at deploy time; a
 ## Content
 
 One file per page and language: `content/fr/instruments/<slug>.ts` and `content/en/instruments/<slug>.ts`, typed
-`InstrumentPageContent` (`content/fr/instruments/index.ts`):
+`GuidePageContent` (`content/fr/guide-page.ts`, shared with the [guides](guides.md)):
 
 - `metaTitle`, `metaDescription` (≤ 160 characters, tested): search result and share texts;
 - `title` (the `<h1>`), `lede`;
@@ -73,8 +73,9 @@ instrument page must point to an existing slug (tested).
 
 - `app/[lang]/trouver-des-musiciens/page.tsx` — hub route and metadata.
 - `app/[lang]/trouver-des-musiciens/[instrument]/page.tsx` — route, metadata (`pageMetadata()`), 404.
-- `components/instruments/InstrumentPage.tsx` — `InstrumentPage`, `InstrumentsHub` and `instrumentPath()`; the template (`PageShell`, `PageTitle`, `SectionTitle`, `Card`,
-  `Disclosure`, `SignupForm`).
+- `components/instruments/InstrumentPage.tsx` — `InstrumentPage`, `InstrumentsHub` and `instrumentPath()`.
+- `components/guides/GuideTemplate.tsx` — the template shared with the [guides](guides.md): `GuideArticle`, `GuideHub`
+  (`PageShell`, `PageTitle`, `SectionTitle`, `Card`, `Disclosure`, `SignupForm`).
 
 ## Tests
 

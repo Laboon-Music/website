@@ -1,9 +1,9 @@
 // Page "Trouver un trompettiste" (/trouver-des-musiciens/trompettiste).
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const TRUMPETER: InstrumentPageContent = {
+export const TRUMPETER: GuidePageContent = {
   linkLabel: "Trouver un trompettiste",
   summary: "Ska, funk, salsa, fanfare : l’éclat qui fait sonner tes refrains.",
   metaTitle: "Trouver un trompettiste près de chez toi — Laboon",

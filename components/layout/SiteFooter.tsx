@@ -20,6 +20,7 @@ export function SiteFooter({ children }: { children?: React.ReactNode }) {
         { href: "/#faq", label: ui.footer.faq },
         { href: "/contact", label: ui.footer.contact },
         { href: "/trouver-des-musiciens", label: ui.footer.musicians },
+        { href: "/guides", label: ui.footer.guides },
       ],
     },
     {

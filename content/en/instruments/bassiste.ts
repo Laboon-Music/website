@@ -1,9 +1,9 @@
 // "Find a bass player" page (/en/trouver-des-musiciens/bassiste). Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const BASSIST: InstrumentPageContent = {
+export const BASSIST: GuidePageContent = {
   linkLabel: "Find a bass player",
   summary:
     "The one you only notice when they’re missing: find the groove your band needs.",

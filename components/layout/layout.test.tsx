@@ -41,6 +41,10 @@ describe("PageShell", () => {
       "href",
       "/trouver-des-musiciens",
     );
+    expect(screen.getByRole("link", { name: "Guides" })).toHaveAttribute(
+      "href",
+      "/guides",
+    );
   });
 
   it("links to every social network in a new tab, announced as such", () => {

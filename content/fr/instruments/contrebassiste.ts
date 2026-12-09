@@ -1,9 +1,9 @@
 // Page "Trouver un contrebassiste" (/trouver-des-musiciens/contrebassiste).
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const DOUBLE_BASSIST: InstrumentPageContent = {
+export const DOUBLE_BASSIST: GuidePageContent = {
   linkLabel: "Trouver un contrebassiste",
   summary: "Jazz, folk, rockabilly : le son boisé qui fait swinguer ton groupe.",
   metaTitle: "Trouver un contrebassiste près de chez toi — Laboon",

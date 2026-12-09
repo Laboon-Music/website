@@ -1,9 +1,9 @@
 // Page "Trouver un groupe" (/trouver-des-musiciens/groupe), for musicians looking for a band to join.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const BAND: InstrumentPageContent = {
+export const BAND: GuidePageContent = {
   linkLabel: "Trouver un groupe",
   summary:
     "Tu joues seul·e dans ta chambre ? Voici comment trouver le groupe qui t’attend.",
@@ -49,7 +49,7 @@ export const BAND: InstrumentPageContent = {
       title: "Réussir ta première répète",
       paragraphs: [
         "Demande à l’avance la liste des morceaux et travaille-les sérieusement : arriver en les connaissant, c’est la meilleure impression possible. Mieux vaut deux morceaux bien maîtrisés que cinq approximatifs.",
-        "Sois à l’heure, avec ton matériel en état, et écoute autant que tu joues. Après la répète, dis franchement ce que tu en as pensé : c’est le début d’une bonne relation, que ça marche ou non.",
+        "Sois à l’heure, avec ton matériel en état, et écoute autant que tu joues. Après la répète, dis franchement ce que tu en as pensé : c’est le début d’une bonne relation, que ça marche ou non. Pour aller plus loin, lis [notre guide de la première répétition](/guides/premiere-repetition).",
       ],
     },
     {
@@ -75,7 +75,7 @@ export const BAND: InstrumentPageContent = {
     {
       question: "Et si je préfère monter mon propre groupe ?",
       answer:
-        "C’est tout à fait possible : commence par trouver un ou deux musiciens qui partagent tes envies. Nos guides par instrument t’aident, par exemple [notre guide pour trouver un batteur](/trouver-des-musiciens/batteur).",
+        "C’est tout à fait possible : commence par trouver un ou deux musiciens qui partagent tes envies. Tout est expliqué dans [notre guide pour monter un groupe](/guides/monter-un-groupe).",
     },
   ],
 

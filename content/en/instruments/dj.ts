@@ -1,9 +1,9 @@
 // "Find a DJ" page (/en/trouver-des-musiciens/dj). Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const DJ: InstrumentPageContent = {
+export const DJ: GuidePageContent = {
   linkLabel: "Find a DJ",
   summary:
     "For your band, your collective or your live project: find a DJ who shares your world.",

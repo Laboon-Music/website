@@ -1,9 +1,9 @@
 // "Find a keyboard player" page (/en/trouver-des-musiciens/clavieriste). Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const KEYBOARDIST: InstrumentPageContent = {
+export const KEYBOARDIST: GuidePageContent = {
   linkLabel: "Find a keyboard player",
   summary: "Piano, organ, synths: the colours that take your band to the next level.",
   metaTitle: "Find a keyboard player or pianist near you — Laboon",

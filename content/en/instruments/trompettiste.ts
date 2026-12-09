@@ -1,9 +1,9 @@
 // "Find a trumpet player" page (/en/trouver-des-musiciens/trompettiste). Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const TRUMPETER: InstrumentPageContent = {
+export const TRUMPETER: GuidePageContent = {
   linkLabel: "Find a trumpet player",
   summary: "Ska, funk, salsa, brass band: the shine that makes your choruses ring.",
   metaTitle: "Find a trumpet player near you — Laboon",
