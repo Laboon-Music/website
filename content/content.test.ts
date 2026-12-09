@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { GuidePageContent } from "./fr/guide-page";
 import { getContent } from "./index";
 
 // Both languages must say the same things: same keys, same placeholders, same
@@ -22,7 +23,7 @@ const links = (text: string) =>
     m[1].replace(/^https?:\/\/[^/]+/, ""),
   );
 
-describe.each(["home", "faq", "site", "ui", "instruments"] as const)(
+describe.each(["home", "faq", "site", "ui", "instruments", "guides"] as const)(
   "%s texts",
   (section) => {
     const fr = leaves(getContent("fr")[section]);
@@ -54,29 +55,39 @@ describe("English really is translated", () => {
     expect(en.finalCta.title).not.toBe(fr.finalCta.title);
   });
 
-  it("does not copy the French instrument pages", () => {
-    const fr = getContent("fr").instruments;
-    const en = getContent("en").instruments;
-    for (const slug of Object.keys(fr) as (keyof typeof fr)[]) {
-      expect(en[slug].title, slug).not.toBe(fr[slug].title);
-      expect(en[slug].sections[0].paragraphs[0], slug).not.toBe(
-        fr[slug].sections[0].paragraphs[0],
-      );
-    }
-  });
+  it.each(["instruments", "guides"] as const)(
+    "does not copy the French %s",
+    (collection) => {
+      const fr: Record<string, GuidePageContent> = getContent("fr")[collection];
+      const en: Record<string, GuidePageContent> = getContent("en")[collection];
+      for (const [slug, page] of Object.entries(fr)) {
+        const english = en[slug];
+        expect(english.title, slug).not.toBe(page.title);
+        expect(english.sections[0].paragraphs[0], slug).not.toBe(
+          page.sections[0].paragraphs[0],
+        );
+      }
+    },
+  );
 });
 
-describe("instrument pages texts", () => {
-  it("only link to instrument pages that exist", () => {
-    const slugs = Object.keys(getContent("fr").instruments);
+describe("instrument pages and guides texts", () => {
+  it("only link to instrument pages and guides that exist", () => {
+    const fr = getContent("fr");
+    const targets = {
+      "/trouver-des-musiciens/": Object.keys(fr.instruments),
+      "/guides/": Object.keys(fr.guides),
+    };
     for (const locale of ["fr", "en"] as const) {
-      for (const [path, text] of leaves(getContent(locale).instruments)) {
-        for (const href of links(text).filter((h) =>
-          h.startsWith("/trouver-des-musiciens/"),
-        )) {
-          expect(slugs, `${locale} ${path}: ${href}`).toContain(
-            href.replace("/trouver-des-musiciens/", ""),
-          );
+      const { instruments, guides } = getContent(locale);
+      for (const [path, text] of leaves({ instruments, guides })) {
+        for (const href of links(text)) {
+          for (const [prefix, slugs] of Object.entries(targets)) {
+            if (!href.startsWith(prefix)) continue;
+            expect(slugs, `${locale} ${path}: ${href}`).toContain(
+              href.slice(prefix.length),
+            );
+          }
         }
       }
     }

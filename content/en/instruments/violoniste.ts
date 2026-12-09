@@ -1,9 +1,9 @@
 // "Find a violinist" page (/en/trouver-des-musiciens/violoniste). Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const VIOLINIST: InstrumentPageContent = {
+export const VIOLINIST: GuidePageContent = {
   linkLabel: "Find a violinist",
   summary: "Folk, trad, rock or pop: the touch that makes your band unforgettable.",
   metaTitle: "Find a violinist or fiddler near you — Laboon",

@@ -1,9 +1,9 @@
 // "Find a percussionist" page (/en/trouver-des-musiciens/percussionniste). Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const PERCUSSIONIST: InstrumentPageContent = {
+export const PERCUSSIONIST: GuidePageContent = {
   linkLabel: "Find a percussionist",
   summary:
     "Congas, cajón, djembe: the rhythm that gets people dancing, acoustic or full band.",

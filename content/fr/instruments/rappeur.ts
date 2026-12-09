@@ -1,9 +1,9 @@
 // Page "Trouver un rappeur ou une rappeuse" (/trouver-des-musiciens/rappeur).
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const RAPPER: InstrumentPageContent = {
+export const RAPPER: GuidePageContent = {
   linkLabel: "Trouver un rappeur",
   summary: "Des instrus qui attendent une voix ? Trouve le flow qui va avec.",
   metaTitle: "Trouver un rappeur ou une rappeuse près de chez toi — Laboon",

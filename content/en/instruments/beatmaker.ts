@@ -1,9 +1,9 @@
 // "Find a beatmaker" page (/en/trouver-des-musiciens/beatmaker). Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const BEATMAKER: InstrumentPageContent = {
+export const BEATMAKER: GuidePageContent = {
   linkLabel: "Find a beatmaker",
   summary: "Rap, R&B, pop: the producer who’ll give your lyrics a sound.",
   metaTitle: "Find a beatmaker or producer near you — Laboon",

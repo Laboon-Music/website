@@ -2,9 +2,9 @@
 // content/fr/instruments/batteur.ts.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const DRUMMER: InstrumentPageContent = {
+export const DRUMMER: GuidePageContent = {
   linkLabel: "Find a drummer",
   summary: "The rare bird every band needs: where to look and how to win them over.",
   metaTitle: "Find a drummer near you — Laboon",
