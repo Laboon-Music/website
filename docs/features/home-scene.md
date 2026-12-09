@@ -2,11 +2,17 @@
 
 The home page (`/`) is a scroll-driven story: a disc turns and opens around
 the title and signup, the waves tune into the manifesto, a deck of cards is
-swiped, a spotlight lights three steps, then the closing signup and the FAQ.
+swiped, a spotlight lights three steps, then the closing signup, the FAQ and
+links to every instrument page and guide.
 
 ## Code
 
-- `app/[lang]/page.tsx` — thin route (+ Organization and FAQPage JSON-LD).
+- `app/[lang]/page.tsx` — thin route (+ Organization and FAQPage JSON-LD); passes the end
+  sections (FAQ, `ExploreSection`) to the scene.
+- `components/home/ExploreSection.tsx` — last block: links to every instrument page and guide
+  (texts in `content/<lang>/home.ts` → `explore`, link labels from the pages themselves). It gives
+  the SEO pages a link from the most important page of the site; a new page or guide appears there
+  automatically.
 - `components/home/HomeScene.tsx` — the markup; everything that moves is
   tagged `data-scene="…"`.
 - `components/home/scene.ts` — one `requestAnimationFrame` loop reading those

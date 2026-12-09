@@ -99,6 +99,16 @@ export const HOME_CONTENT: typeof FrHome = {
     privacyNote: "We will only send you Laboon news. Unsubscribe in one click.",
   },
 
+  // Links to the instrument pages and the guides, after the FAQ.
+  explore: {
+    title: "Find the musicians you’re missing",
+    subtitle: "Where to look, what to ask, how to start your band: our practical guides.",
+    musiciansTitle: "Find a musician",
+    allMusicians: "All musicians",
+    guidesTitle: "Our guides",
+    allGuides: "All guides",
+  },
+
   motion: {
     pause: "Pause animations",
     resume: "Resume animations",

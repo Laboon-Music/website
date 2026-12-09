@@ -40,6 +40,7 @@ Same as the instrument pages, plus:
 - **Cross-links**: every guide ends with "Nos autres guides": the other guides, the hub and the musicians hub
   (`/trouver-des-musiciens`). Guides and instrument pages also link to each other inside their texts.
 - **Footer**: "Guides" link on every page (`SiteFooter`).
+- **Home page**: the last block (`ExploreSection`) links to every page and the hub.
 
 ## Add a guide
 

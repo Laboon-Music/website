@@ -101,6 +101,17 @@ export const HOME_CONTENT = {
       "On ne t’enverra que des nouvelles de Laboon. Désinscription en un clic.",
   },
 
+  // Links to the instrument pages and the guides, after the FAQ.
+  explore: {
+    title: "Trouve les musiciens qui te manquent",
+    subtitle:
+      "Où les chercher, quoi leur demander, comment monter ton groupe : nos guides pratiques.",
+    musiciansTitle: "Trouver un musicien",
+    allMusicians: "Tous les musiciens",
+    guidesTitle: "Nos guides",
+    allGuides: "Tous les guides",
+  },
+
   motion: {
     pause: "Mettre les animations en pause",
     resume: "Reprendre les animations",

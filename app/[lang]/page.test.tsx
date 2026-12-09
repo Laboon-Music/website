@@ -1,9 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { getContent } from "@/content";
 import { LOCALES, type Locale } from "@/lib/i18n";
+import { frenchSpacing as typo } from "@/lib/typography";
 import { langParams } from "@/tests/params";
 import Home from "./page";
 
@@ -90,6 +91,35 @@ describe.each(LOCALES)("home page (%s)", (locale) => {
         screen.getByRole("heading", { level: 3, name: group.title }),
       ).toBeInTheDocument();
     }
+  });
+
+  it("ends with links to every instrument page and every guide", async () => {
+    await renderHome(locale);
+    const { instruments, guides } = getContent(locale);
+    const prefix = locale === "en" ? "/en" : "";
+    expect(
+      screen.getByRole("heading", { level: 2, name: typo(home.explore.title) }),
+    ).toBeInTheDocument();
+    const musicians = screen.getByRole("navigation", {
+      name: home.explore.musiciansTitle,
+    });
+    for (const [slug, page] of Object.entries(instruments)) {
+      expect(
+        within(musicians).getByRole("link", { name: page.linkLabel }),
+      ).toHaveAttribute("href", `${prefix}/trouver-des-musiciens/${slug}`);
+    }
+    expect(
+      within(musicians).getByRole("link", { name: home.explore.allMusicians }),
+    ).toHaveAttribute("href", `${prefix}/trouver-des-musiciens`);
+    const guidesNav = screen.getByRole("navigation", { name: home.explore.guidesTitle });
+    for (const [slug, page] of Object.entries(guides)) {
+      expect(
+        within(guidesNav).getByRole("link", { name: page.linkLabel }),
+      ).toHaveAttribute("href", `${prefix}/guides/${slug}`);
+    }
+    expect(
+      within(guidesNav).getByRole("link", { name: home.explore.allGuides }),
+    ).toHaveAttribute("href", `${prefix}/guides`);
   });
 
   it("has a single h1, a skip link and a main landmark", async () => {
