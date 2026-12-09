@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { GUIDE_SLUGS } from "@/content/fr/guides";
+import { INSTRUMENT_SLUGS } from "@/content/fr/instruments";
 import { LEGAL_SLUGS } from "@/components/legal/registry";
 import sitemap from "./sitemap";
 
@@ -8,6 +10,23 @@ describe("sitemap", () => {
   it("lists the home and contact pages on the canonical domain", () => {
     expect(urls).toContain("https://www.laboon-app.com/");
     expect(urls).toContain("https://www.laboon-app.com/contact");
+  });
+
+  it("lists every instrument page in both languages", () => {
+    for (const slug of INSTRUMENT_SLUGS) {
+      expect(urls).toContain(`https://www.laboon-app.com/trouver-des-musiciens/${slug}`);
+      expect(urls).toContain(
+        `https://www.laboon-app.com/en/trouver-des-musiciens/${slug}`,
+      );
+    }
+  });
+
+  it("lists the guides hub and every guide in both languages", () => {
+    expect(urls).toContain("https://www.laboon-app.com/guides");
+    for (const slug of GUIDE_SLUGS) {
+      expect(urls).toContain(`https://www.laboon-app.com/guides/${slug}`);
+      expect(urls).toContain(`https://www.laboon-app.com/en/guides/${slug}`);
+    }
   });
 
   it("lists every legal document", () => {

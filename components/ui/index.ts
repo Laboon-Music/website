@@ -13,5 +13,5 @@ export {
 } from "./form-controls";
 export { PasswordInput } from "./PasswordInput";
 export { BackLink } from "./BackLink";
-export { Lede, PageTitle } from "./PageHeading";
+export { Lede, PageTitle, SectionTitle } from "./PageHeading";
 export { TextLink } from "./TextLink";

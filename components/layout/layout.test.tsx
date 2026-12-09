@@ -16,6 +16,14 @@ describe("PageShell", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
+  it("can send the header's sign-up button to a form of the page", () => {
+    render(<PageShell ctaHref="#inscription">x</PageShell>);
+    expect(screen.getByRole("link", { name: "M’inscrire" })).toHaveAttribute(
+      "href",
+      "#inscription",
+    );
+  });
+
   it("groups the footer links in a labelled navigation", () => {
     render(<PageShell>x</PageShell>);
     const nav = screen.getByRole("navigation", { name: "Pied de page" });
@@ -28,6 +36,14 @@ describe("PageShell", () => {
     expect(screen.getByRole("link", { name: "Confidentialité" })).toHaveAttribute(
       "href",
       "/confidentialite",
+    );
+    expect(screen.getByRole("link", { name: "Trouver des musiciens" })).toHaveAttribute(
+      "href",
+      "/trouver-des-musiciens",
+    );
+    expect(screen.getByRole("link", { name: "Guides" })).toHaveAttribute(
+      "href",
+      "/guides",
     );
   });
 

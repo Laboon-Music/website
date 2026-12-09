@@ -99,6 +99,19 @@ export const HOME_CONTENT: typeof FrHome = {
     privacyNote: "We will only send you Laboon news. Unsubscribe in one click.",
   },
 
+  // Links to the instrument pages and the guides, after the FAQ.
+  explore: {
+    title: "Find the musicians you’re missing",
+    musicians: {
+      title: "Find musicians",
+      text: "Drummer, bass player, singer, saxophonist… Where to find them near you and what to ask them.",
+    },
+    guides: {
+      title: "Guides for musicians",
+      text: "Start a band, nail your first rehearsal, organise a jam: our practical advice.",
+    },
+  },
+
   motion: {
     pause: "Pause animations",
     resume: "Resume animations",

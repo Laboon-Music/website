@@ -38,17 +38,17 @@ header pill on phones), `--focus` (focus ring colour).
 | `FormError`                             | Error pill (`role="alert"`) | `id` to link it with `aria-describedby`                                                                                                                                                                                                                                                                    |
 | `Honeypot`                              | Anti-bot trap               | Mandatory in every public form                                                                                                                                                                                                                                                                             |
 | `TextLink`                              | Link in text                | Underlined, bold, inherits the text colour                                                                                                                                                                                                                                                                 |
-| `PageTitle`, `Lede`, `BackLink`         | Inner page heading          | One `<h1>` per page                                                                                                                                                                                                                                                                                        |
+| `PageTitle`, `Lede`, `BackLink`         | Inner page heading          | One `<h1>` per page; `SectionTitle` is the `<h2>` of a section inside the page (`as="h3"` for a card inside a section)                                                                                                                                                                                     |
 
 ## Layout — `@/components/layout`
 
-| Component    | Purpose                                                                                                                                            |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PageShell`  | Frame of every inner page: skip link, wave disc, floating header, `<main id="contenu">` (gutter + rhythm), footer. Pages only set their own width. |
-| `SiteHeader` | White pill: wordmark + "M'inscrire"                                                                                                                |
-| `SiteFooter` | Wordmark, 3 link columns (socials from `SOCIALS`), © year; optional children                                                                       |
-| `BackToTop`  | Round "back to top" button                                                                                                                         | Phones and tablets only (`md:hidden`), appears after one screen of scroll; mounted once in `app/[lang]/layout.tsx` |
-| `Wordmark`   | Brand wordmark (`white` for dark backgrounds)                                                                                                      |
+| Component    | Purpose                                                                                                                                                                                                             |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PageShell`  | Frame of every inner page: skip link, wave disc, floating header, `<main id="contenu">` (gutter + rhythm), footer. Pages only set their own width; `ctaHref` sends the header's "M'inscrire" to a form of the page. |
+| `SiteHeader` | White pill: wordmark + "M'inscrire"                                                                                                                                                                                 |
+| `SiteFooter` | Wordmark, 3 link columns (socials from `SOCIALS`), © year; optional children                                                                                                                                        |
+| `BackToTop`  | Round "back to top" button                                                                                                                                                                                          | Phones and tablets only (`md:hidden`), appears after one screen of scroll; mounted once in `app/[lang]/layout.tsx` |
+| `Wordmark`   | Brand wordmark (`white` for dark backgrounds)                                                                                                                                                                       |
 
 The home page does not use `PageShell`: see [features/home-scene.md](features/home-scene.md).
 

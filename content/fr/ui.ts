@@ -20,6 +20,8 @@ export const UI = {
     follow: "Nous suivre",
     faq: "FAQ",
     contact: "Contact",
+    musicians: "Trouver des musiciens",
+    guides: "Guides",
     legal: "Mentions légales",
     privacy: "Confidentialité",
     copyright: "Laboon",
@@ -137,6 +139,37 @@ export const UI = {
   },
 
   faq: { metaTitle: "Questions fréquentes — Laboon" },
+
+  instruments: {
+    faqTitle: "Questions fréquentes",
+    othersTitle: "Tu cherches un autre musicien ?",
+    allLink: "Tous les musiciens",
+    hub: {
+      metaTitle: "Trouver des musiciens près de chez toi — Laboon",
+      metaDescription:
+        "Batteur, bassiste, chanteuse, saxophoniste, DJ… Nos guides pour trouver les musiciens qui manquent à ton groupe, près de chez toi.",
+      title: "Trouver des musiciens près de chez toi",
+      lede: "Chaque instrument a ses lieux, ses habitudes et ses questions à poser. Choisis le musicien qui te manque : on t’explique où le trouver et comment monter ton groupe.",
+      signupTitle: "Trouve tes musiciens sur Laboon",
+      signupText: "Laisse ton e-mail : on te prévient dès le lancement de l’appli.",
+    },
+  },
+
+  guides: {
+    faqTitle: "Questions fréquentes",
+    othersTitle: "Nos autres guides",
+    allLink: "Tous les guides",
+    musiciansLink: "Trouver des musiciens par instrument",
+    hub: {
+      metaTitle: "Guides pour musiciens : monter un groupe, répéter, jammer — Laboon",
+      metaDescription:
+        "Monter un groupe, réussir sa première répète, organiser une jam, écrire une annonce : nos guides pratiques pour jouer avec d’autres musiciens.",
+      title: "Guides pour musiciens",
+      lede: "Monter un groupe, réussir ta première répète, organiser une jam : nos conseils pratiques pour passer moins de temps à chercher et plus de temps à jouer.",
+      signupTitle: "Joue avec d’autres musiciens grâce à Laboon",
+      signupText: "Laisse ton e-mail : on te prévient dès le lancement de l’appli.",
+    },
+  },
 
   legal: { backHome: "Retour à l’accueil", fallbackTitle: "Document légal — Laboon" },
 

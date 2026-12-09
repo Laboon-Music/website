@@ -3,6 +3,7 @@ import { FEATURE_ENV, missingEnv, readEnv, readIdEnv } from "@/lib/env";
 import { bodyLocale, errorsFor } from "@/lib/request-locale";
 import { isProduction, jsonError, jsonOk, readJsonBody } from "@/lib/http";
 import { listmonkCall } from "@/lib/listmonk";
+import { signupPage } from "@/lib/newsletter";
 import { reportError } from "@/lib/monitoring";
 import { isValidEmail, normalizeEmail } from "@/lib/validation";
 
@@ -13,6 +14,8 @@ type SubscribeBody = AntibotFields & {
   email: unknown;
   wantsLaunch: unknown;
   wantsBeta: unknown;
+  /** Path of the page holding the form (see signupPage()). */
+  page?: unknown;
 };
 
 const FEATURE = "subscribe";
@@ -29,6 +32,7 @@ export async function POST(request: Request) {
   const email = normalizeEmail(body.email);
   const wantsLaunch = body.wantsLaunch === true;
   const wantsBeta = body.wantsBeta === true;
+  const page = signupPage(body.page);
 
   if (!isValidEmail(email)) return jsonError(errors.invalidEmail, 400);
   if (!wantsLaunch && !wantsBeta) return jsonError(errors.noList, 400);
@@ -41,6 +45,7 @@ export async function POST(request: Request) {
       email,
       wantsLaunch,
       wantsBeta,
+      page,
     });
     return jsonOk({ dryRun: true });
   }
@@ -64,13 +69,14 @@ export async function POST(request: Request) {
   try {
     // Double opt-in lists: listmonk e-mails a confirmation link and the
     // subscription stays "unconfirmed" until it is clicked. `language` picks
-    // the language of that e-mail (emails/dist/listmonk/subscriber-optin.html).
+    // the language of that e-mail (emails/dist/listmonk/subscriber-optin.html);
+    // `page` tells which page of the site brought the signup.
     const created = await listmonkCall(FEATURE, "/api/subscribers", {
       body: {
         email,
         status: "enabled",
         lists: listIds,
-        attribs: { language: locale, source: "landing" },
+        attribs: { language: locale, source: "landing", ...(page && { page }) },
         preconfirm_subscriptions: false,
       },
       expected: [409],

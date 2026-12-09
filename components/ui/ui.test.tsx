@@ -11,11 +11,31 @@ import {
   FormError,
   Honeypot,
   Input,
+  PageTitle,
+  SectionTitle,
   Select,
   TextLink,
 } from ".";
 
 describe("design system", () => {
+  it("SectionTitle can be an <h3> inside a section", () => {
+    render(<SectionTitle as="h3">Card</SectionTitle>);
+    expect(screen.getByRole("heading", { level: 3, name: "Card" })).toBeInTheDocument();
+  });
+
+  it("SectionTitle is an <h2> below the page's <h1>, and merges classes", () => {
+    render(
+      <>
+        <PageTitle>Page</PageTitle>
+        <SectionTitle className="mt-2">Section</SectionTitle>
+      </>,
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Page" })).toBeInTheDocument();
+    const section = screen.getByRole("heading", { level: 2, name: "Section" });
+    expect(section.className).toContain("font-title");
+    expect(section.className).toContain("mt-2");
+  });
+
   it("Button defaults to type=button and merges classes", () => {
     render(<Button className="mt-2">Go</Button>);
     const button = screen.getByRole("button", { name: "Go" });

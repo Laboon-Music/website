@@ -3,18 +3,36 @@
 // `useUi()` (components/i18n). See docs/features/i18n.md.
 
 import { FAQ_CONTENT as EN_FAQ } from "./en/faq";
+import { GUIDES as EN_GUIDES } from "./en/guides";
 import { HOME_CONTENT as EN_HOME } from "./en/home";
+import { INSTRUMENTS as EN_INSTRUMENTS } from "./en/instruments";
 import { SITE_CONTENT as EN_SITE } from "./en/site";
 import { FAQ_CONTENT as FR_FAQ } from "./fr/faq";
+import { GUIDES as FR_GUIDES } from "./fr/guides";
 import { HOME_CONTENT as FR_HOME } from "./fr/home";
+import { INSTRUMENTS as FR_INSTRUMENTS } from "./fr/instruments";
 import { SITE_CONTENT as FR_SITE } from "./fr/site";
 import { UI as EN_UI } from "./en/ui";
 import { UI as FR_UI } from "./fr/ui";
 import type { Locale } from "@/lib/i18n";
 
 const CONTENT = {
-  fr: { home: FR_HOME, faq: FR_FAQ, site: FR_SITE, ui: FR_UI },
-  en: { home: EN_HOME, faq: EN_FAQ, site: EN_SITE, ui: EN_UI },
+  fr: {
+    home: FR_HOME,
+    faq: FR_FAQ,
+    site: FR_SITE,
+    ui: FR_UI,
+    instruments: FR_INSTRUMENTS,
+    guides: FR_GUIDES,
+  },
+  en: {
+    home: EN_HOME,
+    faq: EN_FAQ,
+    site: EN_SITE,
+    ui: EN_UI,
+    instruments: EN_INSTRUMENTS,
+    guides: EN_GUIDES,
+  },
 } satisfies Record<Locale, unknown>;
 
 export type Content = (typeof CONTENT)["fr"];
