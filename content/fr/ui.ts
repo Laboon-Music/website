@@ -20,6 +20,7 @@ export const UI = {
     follow: "Nous suivre",
     faq: "FAQ",
     contact: "Contact",
+    musicians: "Trouver des musiciens",
     legal: "Mentions légales",
     privacy: "Confidentialité",
     copyright: "Laboon",
@@ -137,6 +138,21 @@ export const UI = {
   },
 
   faq: { metaTitle: "Questions fréquentes — Laboon" },
+
+  instruments: {
+    faqTitle: "Questions fréquentes",
+    othersTitle: "Tu cherches un autre musicien ?",
+    allLink: "Tous les musiciens",
+    hub: {
+      metaTitle: "Trouver des musiciens près de chez toi — Laboon",
+      metaDescription:
+        "Batteur, bassiste, chanteuse, saxophoniste, DJ… Nos guides pour trouver les musiciens qui manquent à ton groupe, près de chez toi.",
+      title: "Trouver des musiciens près de chez toi",
+      lede: "Chaque instrument a ses lieux, ses habitudes et ses questions à poser. Choisis le musicien qui te manque : on t’explique où le trouver et comment monter ton groupe.",
+      signupTitle: "Trouve tes musiciens sur Laboon",
+      signupText: "Laisse ton e-mail : on te prévient dès le lancement de l’appli.",
+    },
+  },
 
   legal: {
     backHome: "Retour à l’accueil",

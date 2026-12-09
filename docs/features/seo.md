@@ -47,7 +47,7 @@ URL, because some apps (WhatsApp, LinkedIn) do not follow a redirect to fetch an
 
 ## sitemap.xml (`app/sitemap.ts`)
 
-`/`, `/contact` and every legal document (`LEGAL_SLUGS` in `lib/legal-slugs.ts`).
+`/`, `/contact`, the musicians hub and every instrument page ([instrument-pages.md](instrument-pages.md)) and every legal document (`LEGAL_SLUGS` in `lib/legal-slugs.ts`).
 **Add every new public page here.**
 
 ## Search Console
