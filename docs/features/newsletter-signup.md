@@ -38,7 +38,20 @@ public `POST /api/public/subscription`, which adds the lists, keeps the
 attributes and sends the confirmation again.
 
 The subscriber gets attributes `language` (`fr` / `en`, picks the language of
-the confirmation e-mail) and `source: "landing"`.
+the confirmation e-mail), `source: "landing"` and `page`: the page holding the
+form, without language prefix (`/`, `/trouver-des-musiciens/batteur`,
+`/guides/monter-un-groupe`…). The form sends its path; the API keeps it only if
+it is a plain site path (`signupPage()` in `lib/newsletter.ts`), otherwise the
+attribute is left out. An existing subscriber keeps the page of their first
+signup.
+
+### Which pages bring signups
+
+In listmonk → _Subscribers_ → _Advanced_, query for example
+`subscribers.attribs->>'page' LIKE '/trouver-des-musiciens/%'` (instrument
+pages), `subscribers.attribs->>'page' LIKE '/guides/%'` (guides) or
+`subscribers.attribs->>'page' = '/'` (home page). Combine with the list filter to
+count confirmed subscriptions only.
 
 ## API contract
 
@@ -52,7 +65,7 @@ the confirmation e-mail) and `source: "landing"`.
 | listmonk refused                                             | 502    | `{ error }`                    |
 | listmonk unreachable                                         | 500    | `{ error }`                    |
 
-`wantsLaunch` / `wantsBeta` must be real booleans (`true`).
+`wantsLaunch` / `wantsBeta` must be real booleans (`true`). `page` is optional.
 
 ## Configuration
 
