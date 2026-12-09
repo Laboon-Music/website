@@ -21,8 +21,15 @@ On the home page only:
   site name shown above results only there.
 - `FAQPage` — `components/faq/FaqJsonLd.tsx`, built from `content/<lang>/faq.ts`.
 
-Check them with Google's [Rich Results Test](https://search.google.com/test/rich-results)
-(production only).
+On the musicians hub, the instrument pages, the guides hub and the guides:
+
+- `BreadcrumbList` — `breadcrumbStructuredData()` in `lib/structured-data.ts`, rendered by the
+  shared guide template (`components/guides/GuideTemplate.tsx`). Google shows the trail
+  (« Laboon › Trouver des musiciens › Trouver un batteur ») instead of the raw address in
+  desktop results. Steps: site name → hub (named like its footer link) → page (`linkLabel`).
+
+Check them with Google's [Rich Results Test](https://search.google.com/test/rich-results):
+paste the production URL, or the page's HTML source ("Code" tab) to test before a release.
 
 ## Share image (Open Graph)
 

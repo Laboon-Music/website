@@ -11,6 +11,11 @@ export function instrumentPath(slug?: InstrumentSlug): string {
   return slug ? `/trouver-des-musiciens/${slug}` : "/trouver-des-musiciens";
 }
 
+/** Breadcrumb step of the hub, named like the footer link. */
+function hubCrumb(locale: Locale) {
+  return { name: getContent(locale).ui.footer.musicians, path: instrumentPath() };
+}
+
 function slugs(locale: Locale): InstrumentSlug[] {
   return Object.keys(getContent(locale).instruments) as InstrumentSlug[];
 }
@@ -28,6 +33,10 @@ export function InstrumentPage({
   return (
     <GuideArticle
       locale={locale}
+      breadcrumb={[
+        hubCrumb(locale),
+        { name: instruments[slug].linkLabel, path: instrumentPath(slug) },
+      ]}
       content={instruments[slug]}
       faqTitle={ui.instruments.faqTitle}
       related={{
@@ -51,6 +60,7 @@ export function InstrumentsHub({ locale }: { locale: Locale }) {
   return (
     <GuideHub
       locale={locale}
+      breadcrumb={[hubCrumb(locale)]}
       texts={ui.instruments.hub}
       pages={slugs(locale).map((s) => ({
         href: instrumentPath(s),
