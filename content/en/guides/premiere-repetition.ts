@@ -18,7 +18,7 @@ export const FIRST_REHEARSAL: GuidePageContent = {
     {
       title: "Before: book the right studio",
       paragraphs: [
-        "For a first time, two hours is enough: time to set up, play and talk, not enough to wear yourselves out. Pick a studio that’s easy for everyone to reach.",
+        "For a first time, two hours is enough: time to set up, play and talk, not enough to wear yourselves out. Pick a studio that’s easy for everyone to reach (see [our guide to finding a rehearsal room](/guides/salle-de-repetition)).",
         "When booking, ask what’s provided: drums (with or without cymbals?), guitar and bass amps, PA and mics for vocals. Pass it on to the band so everyone knows what to bring.",
       ],
     },
