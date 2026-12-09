@@ -1,9 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { getContent } from "@/content";
 import { LOCALES, type Locale } from "@/lib/i18n";
+import { frenchSpacing as typo } from "@/lib/typography";
 import { langParams } from "@/tests/params";
 import Home from "./page";
 
@@ -90,6 +91,18 @@ describe.each(LOCALES)("home page (%s)", (locale) => {
         screen.getByRole("heading", { level: 3, name: group.title }),
       ).toBeInTheDocument();
     }
+  });
+
+  it("ends with links to the musicians hub and the guides hub", async () => {
+    await renderHome(locale);
+    const prefix = locale === "en" ? "/en" : "";
+    const explore = screen.getByRole("region", { name: typo(home.explore.title) });
+    expect(
+      within(explore).getByRole("link", { name: home.explore.musicians.title }),
+    ).toHaveAttribute("href", `${prefix}/trouver-des-musiciens`);
+    expect(
+      within(explore).getByRole("link", { name: home.explore.guides.title }),
+    ).toHaveAttribute("href", `${prefix}/guides`);
   });
 
   it("has a single h1, a skip link and a main landmark", async () => {

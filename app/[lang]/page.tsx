@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FaqJsonLd } from "@/components/faq/FaqJsonLd";
 import { FaqSection } from "@/components/faq/FaqSection";
+import { ExploreSection } from "@/components/home/ExploreSection";
 import HomeScene from "@/components/home/HomeScene";
 import { getContent } from "@/content";
 import { jsonLd } from "@/lib/json-ld";
@@ -25,7 +26,15 @@ export default async function Home({ params }: LangParams) {
         dangerouslySetInnerHTML={{ __html: jsonLd(homeStructuredData(locale)) }}
       />
       <FaqJsonLd content={faq} />
-      <HomeScene content={home} faq={<FaqSection content={faq} />} />
+      <HomeScene
+        content={home}
+        endSections={
+          <>
+            <FaqSection content={faq} />
+            <ExploreSection locale={locale} />
+          </>
+        }
+      />
     </>
   );
 }

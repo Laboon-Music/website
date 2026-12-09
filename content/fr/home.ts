@@ -101,6 +101,19 @@ export const HOME_CONTENT = {
       "On ne t’enverra que des nouvelles de Laboon. Désinscription en un clic.",
   },
 
+  // Links to the instrument pages and the guides, after the FAQ.
+  explore: {
+    title: "Trouve les musiciens qui te manquent",
+    musicians: {
+      title: "Trouver des musiciens",
+      text: "Batteur, bassiste, chanteuse, saxophoniste… Où les trouver près de chez toi et quoi leur demander.",
+    },
+    guides: {
+      title: "Guides pour musiciens",
+      text: "Monter un groupe, réussir ta première répète, organiser une jam : nos conseils pratiques.",
+    },
+  },
+
   motion: {
     pause: "Mettre les animations en pause",
     resume: "Reprendre les animations",
