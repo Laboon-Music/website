@@ -6,6 +6,7 @@ import { INSTRUMENT_SLUGS } from "@/content/fr/instruments";
 import { LOCALES, type Locale } from "@/lib/i18n";
 import { frenchSpacing as typo } from "@/lib/typography";
 import { axeViolations } from "@/tests/axe";
+import { breadcrumbTrail } from "@/tests/structured-data";
 import Page, { dynamicParams, generateMetadata, generateStaticParams } from "./page";
 
 vi.mock("next/navigation", async (importOriginal) => ({
@@ -108,6 +109,23 @@ describe("instrument pages", () => {
           ]),
         );
         expect(hrefs).toHaveLength(others.length + 1);
+      });
+
+      it("declares its breadcrumb trail to search engines", async () => {
+        await renderPage(locale, slug);
+        const { site } = getContent(locale);
+        const prefix = locale === "en" ? "/en" : "";
+        expect(breadcrumbTrail()).toEqual([
+          [site.name, `https://www.laboon-app.com${prefix || "/"}`],
+          [
+            ui.footer.musicians,
+            `https://www.laboon-app.com${prefix}/trouver-des-musiciens`,
+          ],
+          [
+            content.linkLabel,
+            `https://www.laboon-app.com${prefix}/trouver-des-musiciens/${slug}`,
+          ],
+        ]);
       });
 
       it("has no accessibility violation", async () => {

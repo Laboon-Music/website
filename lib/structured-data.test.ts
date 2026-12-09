@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { homeStructuredData } from "./structured-data";
+import { breadcrumbStructuredData, homeStructuredData } from "./structured-data";
 
 describe("homeStructuredData", () => {
   it("describes the organisation with its logo, in the page's language", () => {
@@ -24,4 +24,40 @@ describe("homeStructuredData", () => {
       });
     },
   );
+});
+
+describe("breadcrumbStructuredData", () => {
+  const trail = [
+    { name: "Laboon", path: "/" },
+    { name: "Guides", path: "/guides" },
+  ];
+
+  it("numbers the steps from 1 with absolute addresses", () => {
+    expect(breadcrumbStructuredData("fr", trail)).toEqual({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Laboon",
+          item: "https://www.laboon-app.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guides",
+          item: "https://www.laboon-app.com/guides",
+        },
+      ],
+    });
+  });
+
+  it("adds the language prefix in English", () => {
+    const items = breadcrumbStructuredData("en", trail).itemListElement;
+    expect(items.map((item) => item.item)).toEqual([
+      "https://www.laboon-app.com/en",
+      "https://www.laboon-app.com/en/guides",
+    ]);
+  });
 });
