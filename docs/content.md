@@ -4,11 +4,12 @@ The texts of the home page and the site-wide texts are kept in two plain
 files, separate from the code, so they can be changed safely without
 touching the layout.
 
-| File                     | Contains                                                                                                 |
-| ------------------------ | -------------------------------------------------------------------------------------------------------- |
-| `content/<lang>/home.ts` | Home page: menu, hero, manifesto, values (cards), steps, final call to action, signup form, pause button |
-| `content/<lang>/faq.ts`  | FAQ (website and mobile app): questions and answers, grouped by theme                                    |
-| `content/<lang>/site.ts` | Browser tab title, Google description, text shown when the link is shared                                |
+| File                          | Contains                                                                                                 |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `content/<lang>/home.ts`      | Home page: menu, hero, manifesto, values (cards), steps, final call to action, signup form, pause button |
+| `content/<lang>/faq.ts`       | FAQ (website and mobile app): questions and answers, grouped by theme                                    |
+| `content/<lang>/instruments/` | Pages "Trouver un batteur"… : one file per page ([instrument-pages.md](features/instrument-pages.md))    |
+| `content/<lang>/site.ts`      | Browser tab title, Google description, text shown when the link is shared                                |
 
 Other texts: forms (`components/newsletter/SignupForm.tsx`,
 `components/contact/ContactForm.tsx`), contact subjects (`lib/contact.ts`),
@@ -38,4 +39,7 @@ In `content/<lang>/faq.ts`, a link inside an answer is written `[label](address)
 
 - French: informal "tu", inclusive writing as already used ("prévenu·e"). English: friendly, informal, "you".
 - Keep titles short: they must fit on a phone screen.
+- French punctuation: write an ordinary space before `? ! : ;` and inside « ». Texts shown with links (`RichText`) and
+  the instrument pages turn it into a no-break space (`frenchSpacing()` in `lib/typography.ts`), so a "?" never
+  starts a line on a phone.
 - The share image (`app/[lang]/opengraph-image.tsx`) reuses the hero title and subtitle of each language.

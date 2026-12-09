@@ -1,0 +1,63 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { LocaleProvider } from "@/components/i18n/LocaleProvider";
+import { getContent } from "@/content";
+import { INSTRUMENT_SLUGS } from "@/content/fr/instruments";
+import { LOCALES, type Locale } from "@/lib/i18n";
+import { frenchSpacing as typo } from "@/lib/typography";
+import { axeViolations } from "@/tests/axe";
+import Page, { generateMetadata } from "./page";
+
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  usePathname: () => "/trouver-des-musiciens",
+  useRouter: () => ({ push: vi.fn() }),
+}));
+
+const props = (lang: string) => ({ params: Promise.resolve({ lang }) });
+
+async function renderHub(locale: Locale) {
+  return render(
+    <LocaleProvider locale={locale}>{await Page(props(locale))}</LocaleProvider>,
+  );
+}
+
+describe.each(LOCALES)("musicians hub in %s", (locale) => {
+  const { ui, instruments } = getContent(locale);
+  const prefix = locale === "en" ? "/en" : "";
+
+  it("links to every instrument page, with its summary", async () => {
+    await renderHub(locale);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      typo(ui.instruments.hub.title),
+    );
+    for (const slug of INSTRUMENT_SLUGS) {
+      const link = screen.getByRole("link", { name: typo(instruments[slug].linkLabel) });
+      expect(link).toHaveAttribute("href", `${prefix}/trouver-des-musiciens/${slug}`);
+    }
+  });
+
+  it("ends with a signup form targeted by the header's button", async () => {
+    await renderHub(locale);
+    expect(document.getElementById("inscription")).toContainElement(
+      screen.getByRole("button", { name: getContent(locale).home.signup.submit }),
+    );
+    expect(screen.getByRole("link", { name: ui.header.join })).toHaveAttribute(
+      "href",
+      "#inscription",
+    );
+  });
+
+  it("has its own title, description and canonical address", async () => {
+    const meta = await generateMetadata(props(locale));
+    expect(meta.title).toBe(ui.instruments.hub.metaTitle);
+    expect(meta.description).toBe(ui.instruments.hub.metaDescription);
+    expect(meta.alternates?.canonical).toBe(`${prefix}/trouver-des-musiciens`);
+    expect(ui.instruments.hub.metaDescription.length).toBeLessThanOrEqual(160);
+  });
+
+  it("has no accessibility violation", async () => {
+    await renderHub(locale);
+    expect(await axeViolations()).toEqual([]);
+  });
+});

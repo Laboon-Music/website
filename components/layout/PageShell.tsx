@@ -13,7 +13,14 @@ export const MAIN_CONTENT_ID = "contenu";
  * consistent. `main` provides the side gutter and the vertical rhythm; the page
  * only sets its own width (`mx-auto w-full max-w-…`).
  */
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({
+  children,
+  ctaHref,
+}: {
+  children: ReactNode;
+  /** Target of the header's "Sign up" button, e.g. a signup form on the page (default: the home page's). */
+  ctaHref?: string;
+}) {
   const ui = useUi();
   return (
     <div className="relative flex min-h-svh flex-col overflow-x-clip">
@@ -25,7 +32,7 @@ export function PageShell({ children }: { children: ReactNode }) {
         {ui.skipLink}
       </a>
       <div aria-hidden="true" className="bg-disc" />
-      <SiteHeader />
+      <SiteHeader ctaHref={ctaHref} />
       <main
         id={MAIN_CONTENT_ID}
         tabIndex={-1}

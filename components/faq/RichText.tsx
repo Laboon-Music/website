@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { TextLink } from "@/components/ui";
+import { frenchSpacing } from "@/lib/typography";
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
@@ -19,8 +20,10 @@ export function embedHref(href: string): string | null {
 /**
  * Renders a text where `[label](address)` becomes a `TextLink`. With `embed`,
  * links are adapted to the app WebView (see embedHref); unusable ones become plain text.
+ * French punctuation stays on its line (`frenchSpacing`).
  */
-export function RichText({ text, embed }: { text: string; embed?: boolean }) {
+export function RichText({ text: raw, embed }: { text: string; embed?: boolean }) {
+  const text = frenchSpacing(raw);
   const parts: ReactNode[] = [];
   let last = 0;
   for (const match of text.matchAll(LINK)) {
