@@ -104,12 +104,14 @@ export const HOME_CONTENT = {
   // Links to the instrument pages and the guides, after the FAQ.
   explore: {
     title: "Trouve les musiciens qui te manquent",
-    subtitle:
-      "Où les chercher, quoi leur demander, comment monter ton groupe : nos guides pratiques.",
-    musiciansTitle: "Trouver un musicien",
-    allMusicians: "Tous les musiciens",
-    guidesTitle: "Nos guides",
-    allGuides: "Tous les guides",
+    musicians: {
+      title: "Trouver des musiciens",
+      text: "Batteur, bassiste, chanteuse, saxophoniste… Où les trouver près de chez toi et quoi leur demander.",
+    },
+    guides: {
+      title: "Guides pour musiciens",
+      text: "Monter un groupe, réussir ta première répète, organiser une jam : nos conseils pratiques.",
+    },
   },
 
   motion: {

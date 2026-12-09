@@ -93,32 +93,15 @@ describe.each(LOCALES)("home page (%s)", (locale) => {
     }
   });
 
-  it("ends with links to every instrument page and every guide", async () => {
+  it("ends with links to the musicians hub and the guides hub", async () => {
     await renderHome(locale);
-    const { instruments, guides } = getContent(locale);
     const prefix = locale === "en" ? "/en" : "";
+    const explore = screen.getByRole("region", { name: typo(home.explore.title) });
     expect(
-      screen.getByRole("heading", { level: 2, name: typo(home.explore.title) }),
-    ).toBeInTheDocument();
-    const musicians = screen.getByRole("navigation", {
-      name: home.explore.musiciansTitle,
-    });
-    for (const [slug, page] of Object.entries(instruments)) {
-      expect(
-        within(musicians).getByRole("link", { name: page.linkLabel }),
-      ).toHaveAttribute("href", `${prefix}/trouver-des-musiciens/${slug}`);
-    }
-    expect(
-      within(musicians).getByRole("link", { name: home.explore.allMusicians }),
+      within(explore).getByRole("link", { name: home.explore.musicians.title }),
     ).toHaveAttribute("href", `${prefix}/trouver-des-musiciens`);
-    const guidesNav = screen.getByRole("navigation", { name: home.explore.guidesTitle });
-    for (const [slug, page] of Object.entries(guides)) {
-      expect(
-        within(guidesNav).getByRole("link", { name: page.linkLabel }),
-      ).toHaveAttribute("href", `${prefix}/guides/${slug}`);
-    }
     expect(
-      within(guidesNav).getByRole("link", { name: home.explore.allGuides }),
+      within(explore).getByRole("link", { name: home.explore.guides.title }),
     ).toHaveAttribute("href", `${prefix}/guides`);
   });
 

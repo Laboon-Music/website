@@ -102,11 +102,14 @@ export const HOME_CONTENT: typeof FrHome = {
   // Links to the instrument pages and the guides, after the FAQ.
   explore: {
     title: "Find the musicians you’re missing",
-    subtitle: "Where to look, what to ask, how to start your band: our practical guides.",
-    musiciansTitle: "Find a musician",
-    allMusicians: "All musicians",
-    guidesTitle: "Our guides",
-    allGuides: "All guides",
+    musicians: {
+      title: "Find musicians",
+      text: "Drummer, bass player, singer, saxophonist… Where to find them near you and what to ask them.",
+    },
+    guides: {
+      title: "Guides for musicians",
+      text: "Start a band, nail your first rehearsal, organise a jam: our practical advice.",
+    },
   },
 
   motion: {

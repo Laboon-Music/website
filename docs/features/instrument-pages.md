@@ -52,7 +52,7 @@ instrument page must point to an existing slug (tested).
 - **Cross-links**: every instrument page ends with a "Tu cherches un autre musicien ?" list linking to all the other
   pages and to the hub, so Google (and visitors) reach every page.
 - **Footer**: "Trouver des musiciens" link to the hub on every page of the site (`SiteFooter`).
-- **Home page**: the last block (`ExploreSection`) links to every page and the hub.
+- **Home page**: the last block (`ExploreSection`) links to the hub.
 
 ### Writing rules
 

@@ -18,6 +18,11 @@ import {
 } from ".";
 
 describe("design system", () => {
+  it("SectionTitle can be an <h3> inside a section", () => {
+    render(<SectionTitle as="h3">Card</SectionTitle>);
+    expect(screen.getByRole("heading", { level: 3, name: "Card" })).toBeInTheDocument();
+  });
+
   it("SectionTitle is an <h2> below the page's <h1>, and merges classes", () => {
     render(
       <>

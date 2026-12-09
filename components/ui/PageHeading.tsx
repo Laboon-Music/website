@@ -17,10 +17,14 @@ export function PageTitle({ className, ...props }: ComponentProps<"h1">) {
   );
 }
 
-/** Heading of a section inside an inner page (<h2>): Sora ExtraBold, smaller than the title. */
-export function SectionTitle({ className, ...props }: ComponentProps<"h2">) {
+/** Heading of a section inside an inner page (<h2>, or <h3> with `as`): Sora ExtraBold, smaller than the title. */
+export function SectionTitle({
+  as: Heading = "h2",
+  className,
+  ...props
+}: ComponentProps<"h2"> & { as?: "h2" | "h3" }) {
   return (
-    <h2
+    <Heading
       className={cx(
         "font-title text-[clamp(1.4rem,2.4vw,1.85rem)] leading-[1.15] font-extrabold tracking-[-0.04em] text-balance",
         className,
