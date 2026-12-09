@@ -2,9 +2,9 @@
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 // A link inside a text is written `[label](address)`. See docs/features/instrument-pages.md.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const DRUMMER: InstrumentPageContent = {
+export const DRUMMER: GuidePageContent = {
   linkLabel: "Trouver un batteur",
   summary: "L’oiseau rare de tous les groupes : où le chercher et comment le convaincre.",
   metaTitle: "Trouver un batteur près de chez toi — Laboon",

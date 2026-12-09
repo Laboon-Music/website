@@ -1,9 +1,9 @@
 // Page "Trouver un saxophoniste" (/trouver-des-musiciens/saxophoniste).
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const SAXOPHONIST: InstrumentPageContent = {
+export const SAXOPHONIST: GuidePageContent = {
   linkLabel: "Trouver un saxophoniste",
   summary: "Funk, soul, jazz, ska : le souffle qui fait lever une salle.",
   metaTitle: "Trouver un saxophoniste près de chez toi — Laboon",

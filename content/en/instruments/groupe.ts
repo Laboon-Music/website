@@ -1,9 +1,9 @@
 // "Find a band" page (/en/trouver-des-musiciens/groupe), for musicians looking for a band to join. Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const BAND: InstrumentPageContent = {
+export const BAND: GuidePageContent = {
   linkLabel: "Find a band",
   summary:
     "Playing alone in your bedroom? Here’s how to find the band that’s waiting for you.",
@@ -49,7 +49,7 @@ export const BAND: InstrumentPageContent = {
       title: "Nail your first rehearsal",
       paragraphs: [
         "Ask for the song list in advance and practise it seriously: turning up knowing the songs is the best impression you can make. Two songs played well beat five played roughly.",
-        "Be on time, with your gear in working order, and listen as much as you play. Afterwards, say honestly what you thought: it’s the start of a good relationship, whether it works out or not.",
+        "Be on time, with your gear in working order, and listen as much as you play. Afterwards, say honestly what you thought: it’s the start of a good relationship, whether it works out or not. To go further, read [our first rehearsal guide](/guides/premiere-repetition).",
       ],
     },
     {
@@ -75,7 +75,7 @@ export const BAND: InstrumentPageContent = {
     {
       question: "What if I’d rather start my own band?",
       answer:
-        "Absolutely: start by finding one or two musicians who share your goals. Our instrument guides can help, for example [our guide to finding a drummer](/trouver-des-musiciens/batteur).",
+        "Absolutely: start by finding one or two musicians who share your goals. It’s all explained in [our guide to starting a band](/guides/monter-un-groupe).",
     },
   ],
 

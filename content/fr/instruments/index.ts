@@ -3,6 +3,7 @@
 // content/en/instruments/<slug>.ts, then add both here and in content/en/instruments/index.ts.
 // See docs/features/instrument-pages.md.
 
+import type { GuidePageContent } from "../guide-page";
 import { DRUMMER } from "./batteur";
 import { BASSIST } from "./bassiste";
 import { GUITARIST } from "./guitariste";
@@ -17,25 +18,6 @@ import { DJ } from "./dj";
 import { BEATMAKER } from "./beatmaker";
 import { RAPPER } from "./rappeur";
 import { BAND } from "./groupe";
-
-/** Texts of one instrument page (same shape in every language). */
-export type InstrumentPageContent = {
-  /** Text of the links to this page (hub, other pages), e.g. "Trouver un batteur". */
-  linkLabel: string;
-  /** One sentence shown under the link on the hub page. */
-  summary: string;
-  /** Browser tab and search result title. */
-  metaTitle: string;
-  /** Search result description (~150 characters). */
-  metaDescription: string;
-  title: string;
-  lede: string;
-  /** Each section: a heading, paragraphs, then an optional bulleted list. */
-  sections: { title: string; paragraphs: string[]; list?: string[] }[];
-  faq: { question: string; answer: string }[];
-  /** Panel holding the signup form at the end of the page. */
-  signup: { title: string; text: string };
-};
 
 /** The pages, by slug (the end of the address, the same in every language), in display order. */
 export const INSTRUMENTS = {
@@ -53,7 +35,7 @@ export const INSTRUMENTS = {
   beatmaker: BEATMAKER,
   rappeur: RAPPER,
   groupe: BAND,
-} satisfies Record<string, InstrumentPageContent>;
+} satisfies Record<string, GuidePageContent>;
 
 export type InstrumentSlug = keyof typeof INSTRUMENTS;
 

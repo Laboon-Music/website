@@ -21,6 +21,7 @@ export const UI: typeof FrUI = {
     faq: "FAQ",
     contact: "Contact",
     musicians: "Find musicians",
+    guides: "Guides",
     legal: "Legal notice",
     privacy: "Privacy",
     copyright: "Laboon",
@@ -147,6 +148,22 @@ export const UI: typeof FrUI = {
       title: "Find musicians near you",
       lede: "Every instrument has its own places, habits and questions to ask. Pick the musician you’re missing: we explain where to find them and how to build your band.",
       signupTitle: "Find your musicians on Laboon",
+      signupText: "Leave your e-mail: we’ll let you know as soon as the app launches.",
+    },
+  },
+
+  guides: {
+    faqTitle: "Frequently asked questions",
+    othersTitle: "More guides",
+    allLink: "All guides",
+    musiciansLink: "Find musicians by instrument",
+    hub: {
+      metaTitle: "Guides for musicians: start a band, rehearse, jam — Laboon",
+      metaDescription:
+        "Start a band, nail your first rehearsal, organise a jam, write an ad: our practical guides to playing with other musicians.",
+      title: "Guides for musicians",
+      lede: "Start a band, nail your first rehearsal, organise a jam: our practical advice to spend less time searching and more time playing.",
+      signupTitle: "Play with other musicians thanks to Laboon",
       signupText: "Leave your e-mail: we’ll let you know as soon as the app launches.",
     },
   },

@@ -1,9 +1,9 @@
 // Page "Trouver un claviériste" (/trouver-des-musiciens/clavieriste).
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const KEYBOARDIST: InstrumentPageContent = {
+export const KEYBOARDIST: GuidePageContent = {
   linkLabel: "Trouver un claviériste",
   summary:
     "Piano, orgue, synthés : les couleurs qui font passer ton groupe à la vitesse supérieure.",

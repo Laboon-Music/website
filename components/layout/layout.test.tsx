@@ -41,6 +41,10 @@ describe("PageShell", () => {
       "href",
       "/trouver-des-musiciens",
     );
+    expect(screen.getByRole("link", { name: "Guides" })).toHaveAttribute(
+      "href",
+      "/guides",
+    );
   });
 
   it("has no link to the terms of sale (out of V1)", () => {

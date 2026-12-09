@@ -1,9 +1,9 @@
 // Page "Trouver un guitariste" (/trouver-des-musiciens/guitariste).
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const GUITARIST: InstrumentPageContent = {
+export const GUITARIST: GuidePageContent = {
   linkLabel: "Trouver un guitariste",
   summary: "Des guitaristes, il y en a partout : le défi, c’est de trouver le bon.",
   metaTitle: "Trouver un guitariste près de chez toi — Laboon",

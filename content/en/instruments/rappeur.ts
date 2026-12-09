@@ -1,9 +1,9 @@
 // "Find a rapper" page (/en/trouver-des-musiciens/rappeur). Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const RAPPER: InstrumentPageContent = {
+export const RAPPER: GuidePageContent = {
   linkLabel: "Find a rapper",
   summary: "Beats waiting for a voice? Find the flow that fits.",
   metaTitle: "Find a rapper near you — Laboon",

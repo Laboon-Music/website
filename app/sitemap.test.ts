@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { GUIDE_SLUGS } from "@/content/fr/guides";
 import { INSTRUMENT_SLUGS } from "@/content/fr/instruments";
 import { LEGAL_SLUGS } from "@/lib/legal-slugs";
 import sitemap from "./sitemap";
@@ -17,6 +18,14 @@ describe("sitemap", () => {
       expect(urls).toContain(
         `https://www.laboon-app.com/en/trouver-des-musiciens/${slug}`,
       );
+    }
+  });
+
+  it("lists the guides hub and every guide in both languages", () => {
+    expect(urls).toContain("https://www.laboon-app.com/guides");
+    for (const slug of GUIDE_SLUGS) {
+      expect(urls).toContain(`https://www.laboon-app.com/guides/${slug}`);
+      expect(urls).toContain(`https://www.laboon-app.com/en/guides/${slug}`);
     }
   });
 

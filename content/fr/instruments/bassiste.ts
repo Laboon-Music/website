@@ -1,9 +1,9 @@
 // Page "Trouver un bassiste" (/trouver-des-musiciens/bassiste).
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const BASSIST: InstrumentPageContent = {
+export const BASSIST: GuidePageContent = {
   linkLabel: "Trouver un bassiste",
   summary:
     "Celui qu’on remarque quand il n’est pas là : trouve le groove qui manque à ton groupe.",

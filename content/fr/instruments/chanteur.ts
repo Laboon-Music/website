@@ -1,9 +1,9 @@
 // Page "Trouver un chanteur ou une chanteuse" (/trouver-des-musiciens/chanteur).
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const SINGER: InstrumentPageContent = {
+export const SINGER: GuidePageContent = {
   linkLabel: "Trouver un chanteur",
   summary: "La voix, c’est l’identité du groupe : trouve celle qui portera tes morceaux.",
   metaTitle: "Trouver un chanteur ou une chanteuse près de chez toi — Laboon",

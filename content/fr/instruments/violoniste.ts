@@ -1,9 +1,9 @@
 // Page "Trouver un violoniste" (/trouver-des-musiciens/violoniste).
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "./index";
+import type { GuidePageContent } from "../guide-page";
 
-export const VIOLINIST: InstrumentPageContent = {
+export const VIOLINIST: GuidePageContent = {
   linkLabel: "Trouver un violoniste",
   summary: "Folk, trad, rock ou pop : la touche qui rend ton groupe inoubliable.",
   metaTitle: "Trouver un violoniste près de chez toi — Laboon",

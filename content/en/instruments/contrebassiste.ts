@@ -1,9 +1,9 @@
 // "Find a double bass player" page (/en/trouver-des-musiciens/contrebassiste). Same structure as the French page.
 // ✏️ Safe to edit: change the text between quotes only; keep the structure.
 
-import type { InstrumentPageContent } from "../../fr/instruments";
+import type { GuidePageContent } from "../../fr/guide-page";
 
-export const DOUBLE_BASSIST: InstrumentPageContent = {
+export const DOUBLE_BASSIST: GuidePageContent = {
   linkLabel: "Find a double bass player",
   summary: "Jazz, folk, rockabilly: the woody sound that makes your band swing.",
   metaTitle: "Find a double bass player near you — Laboon",
