@@ -81,14 +81,14 @@ function focusEmail(formId: string) {
 }
 
 // The home page: an animated, scroll-driven story (see scene.ts) ending on the
-// signup form and the FAQ. Texts: content/<lang>/home.ts and faq.ts.
+// signup form, then the FAQ and links to the guides. Texts: content/<lang>/home.ts and faq.ts.
 export default function HomeScene({
   content,
-  faq,
+  endSections,
 }: {
   content: typeof HOME_CONTENT;
-  /** The FAQ section, rendered by the page (server) and shown after the closing form. */
-  faq: ReactNode;
+  /** Sections after the closing form (FAQ, links to the guides), rendered by the page (server). */
+  endSections: ReactNode;
 }) {
   const { nav, hero, manifesto, values, steps, finalCta, motion, signup } = content;
   const ui = useUi();
@@ -359,8 +359,8 @@ export default function HomeScene({
           </div>
         </section>
 
-        {/* 6 · FAQ */}
-        {faq}
+        {/* 6 · FAQ and links to the guides */}
+        {endSections}
       </main>
 
       <SiteFooter>
