@@ -30,3 +30,23 @@ export function homeStructuredData(locale: Locale) {
     },
   ];
 }
+
+/** A step of a breadcrumb trail: its name and its path without language prefix. */
+export type Crumb = { name: string; path: string };
+
+/**
+ * schema.org BreadcrumbList, so search engines show "Site › Section › Page"
+ * instead of the raw address. `trail` goes from the home page to the current page.
+ */
+export function breadcrumbStructuredData(locale: Locale, trail: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: `${SITE_URL}${localePath(locale, crumb.path)}`,
+    })),
+  };
+}

@@ -6,6 +6,7 @@ import { GUIDE_SLUGS } from "@/content/fr/guides";
 import { LOCALES, type Locale } from "@/lib/i18n";
 import { frenchSpacing as typo } from "@/lib/typography";
 import { axeViolations } from "@/tests/axe";
+import { breadcrumbTrail } from "@/tests/structured-data";
 import Page, { generateMetadata } from "./page";
 
 vi.mock("next/navigation", async (importOriginal) => ({
@@ -54,6 +55,16 @@ describe.each(LOCALES)("guides hub in %s", (locale) => {
     expect(meta.description).toBe(ui.guides.hub.metaDescription);
     expect(meta.alternates?.canonical).toBe(`${prefix}/guides`);
     expect(ui.guides.hub.metaDescription.length).toBeLessThanOrEqual(160);
+  });
+
+  it("declares its breadcrumb trail to search engines", async () => {
+    await renderHub(locale);
+    const { site, ui: texts } = getContent(locale);
+    const home = `https://www.laboon-app.com${prefix || "/"}`;
+    expect(breadcrumbTrail()).toEqual([
+      [site.name, home],
+      [texts.footer.guides, `https://www.laboon-app.com${prefix}/guides`],
+    ]);
   });
 
   it("has no accessibility violation", async () => {
