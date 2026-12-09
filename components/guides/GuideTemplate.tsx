@@ -13,6 +13,8 @@ import {
 import { getContent } from "@/content";
 import type { GuidePageContent } from "@/content/fr/guide-page";
 import type { Locale } from "@/lib/i18n";
+import { jsonLd } from "@/lib/json-ld";
+import { breadcrumbStructuredData, type Crumb } from "@/lib/structured-data";
 import { frenchSpacing } from "@/lib/typography";
 
 // Template shared by the instrument pages and the guides: same layout, only the
@@ -27,20 +29,30 @@ export type GuideLink = { href: string; label: string; summary?: string };
 /** Frame shared by hubs and articles: header block, content, signup panel. */
 function GuideLayout({
   locale,
+  breadcrumb,
   title,
   lede,
   signup,
   children,
 }: {
   locale: Locale;
+  /** Trail from the section hub to this page (the home page is added here). */
+  breadcrumb: Crumb[];
   title: string;
   lede: string;
   signup: { title: string; text: string };
   children: ReactNode;
 }) {
-  const { home } = getContent(locale);
+  const { home, site } = getContent(locale);
+  const trail = [{ name: site.name, path: "/" }, ...breadcrumb];
   return (
     <PageShell ctaHref={`#${SIGNUP_ID}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(breadcrumbStructuredData(locale, trail)),
+        }}
+      />
       <article className="mx-auto w-full max-w-[760px] break-words">
         <header className="rise">
           <PageTitle>{frenchSpacing(title)}</PageTitle>
@@ -65,11 +77,13 @@ function GuideLayout({
  */
 export function GuideArticle({
   locale,
+  breadcrumb,
   content,
   faqTitle,
   related,
 }: {
   locale: Locale;
+  breadcrumb: Crumb[];
   content: GuidePageContent;
   faqTitle: string;
   /** Links at the end of the page; `id` must be unique on the site's pages. */
@@ -78,6 +92,7 @@ export function GuideArticle({
   return (
     <GuideLayout
       locale={locale}
+      breadcrumb={breadcrumb}
       title={content.title}
       lede={content.lede}
       signup={content.signup}
@@ -134,16 +149,19 @@ export function GuideArticle({
 /** Hub page: title, one card per page (link + summary), then the signup form. */
 export function GuideHub({
   locale,
+  breadcrumb,
   texts,
   pages,
 }: {
   locale: Locale;
+  breadcrumb: Crumb[];
   texts: { title: string; lede: string; signupTitle: string; signupText: string };
   pages: GuideLink[];
 }) {
   return (
     <GuideLayout
       locale={locale}
+      breadcrumb={breadcrumb}
       title={texts.title}
       lede={texts.lede}
       signup={{ title: texts.signupTitle, text: texts.signupText }}

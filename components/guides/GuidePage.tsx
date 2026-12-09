@@ -12,6 +12,11 @@ export function guidePath(slug?: GuideSlug): string {
   return slug ? `/guides/${slug}` : "/guides";
 }
 
+/** Breadcrumb step of the hub, named like the footer link. */
+function hubCrumb(locale: Locale) {
+  return { name: getContent(locale).ui.footer.guides, path: guidePath() };
+}
+
 function slugs(locale: Locale): GuideSlug[] {
   return Object.keys(getContent(locale).guides) as GuideSlug[];
 }
@@ -23,6 +28,10 @@ export function GuidePage({ locale, slug }: { locale: Locale; slug: GuideSlug })
   return (
     <GuideArticle
       locale={locale}
+      breadcrumb={[
+        hubCrumb(locale),
+        { name: guides[slug].linkLabel, path: guidePath(slug) },
+      ]}
       content={guides[slug]}
       faqTitle={ui.guides.faqTitle}
       related={{
@@ -44,6 +53,7 @@ export function GuidesHub({ locale }: { locale: Locale }) {
   return (
     <GuideHub
       locale={locale}
+      breadcrumb={[hubCrumb(locale)]}
       texts={ui.guides.hub}
       pages={slugs(locale).map((s) => ({
         href: guidePath(s),
