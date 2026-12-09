@@ -11,6 +11,7 @@ that lead naturally to Laboon. Same template and writing rules as the
 | `/guides`                     | Guides pour musiciens / Guides for musicians (hub) |
 | `/guides/monter-un-groupe`    | Comment monter un groupe de musique                |
 | `/guides/premiere-repetition` | Réussir la première répétition de ton groupe       |
+| `/guides/salle-de-repetition` | Trouver une salle de répétition pour ton groupe    |
 | `/guides/organiser-une-jam`   | Organiser une jam session                          |
 | `/guides/annonce-musicien`    | Écrire une annonce de musicien qui marche          |
 
