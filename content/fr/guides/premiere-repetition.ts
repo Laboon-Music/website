@@ -18,7 +18,7 @@ export const FIRST_REHEARSAL: GuidePageContent = {
     {
       title: "Avant : réserve le bon studio",
       paragraphs: [
-        "Pour une première fois, deux heures suffisent : assez pour s’installer, jouer et discuter, pas assez pour s’épuiser. Choisis un studio facile d’accès pour tout le monde.",
+        "Pour une première fois, deux heures suffisent : assez pour s’installer, jouer et discuter, pas assez pour s’épuiser. Choisis un studio facile d’accès pour tout le monde (voir [notre guide pour trouver une salle de répétition](/guides/salle-de-repetition)).",
         "Au moment de réserver, demande ce qui est fourni : batterie (avec ou sans cymbales ?), amplis guitare et basse, sono et micros pour le chant. Transmets l’info au groupe pour que chacun sache quoi apporter.",
       ],
     },
