@@ -62,7 +62,7 @@ Step by step in [integrations/listmonk.md](integrations/listmonk.md#setup-in-lis
 - [ ] Vercel production: same with the production lists, after the release.
 - [ ] listmonk: Laboon theme on the public pages, logo and favicon ([listmonk-theme.md](features/listmonk-theme.md#put-it-in-listmonk)).
 - [x] Import the Brevo contacts into listmonk (2026-12-11).
-- [ ] Cancel Brevo, which still holds the old contacts ([Leaving Brevo](integrations/listmonk.md#leaving-brevo)).
+- [x] Cancel Brevo (2026-12-11, [Leaving Brevo](integrations/listmonk.md#leaving-brevo)).
 
 ## 2. GitHub — ✅ done (2026-06-14, moved 2026-10-05)
 
