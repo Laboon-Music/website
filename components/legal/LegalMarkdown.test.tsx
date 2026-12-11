@@ -107,9 +107,9 @@ describe("LegalMarkdown — allowed syntax", () => {
     expect(container.querySelectorAll("section")).toHaveLength(
       md.match(/^## /gm)?.length ?? -1,
     );
-    expect(screen.getByRole("link", { name: "laboon.app@gmail.com" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "contact@laboon-app.com" })).toHaveAttribute(
       "href",
-      "mailto:laboon.app@gmail.com",
+      "mailto:contact@laboon-app.com",
     );
   });
 

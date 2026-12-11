@@ -58,7 +58,7 @@ describe.each(LOCALES)("e-mail templates (%s)", (locale) => {
 
       it("links every social network and the contact address", () => {
         for (const social of SOCIALS) expect(html).toContain(social.href);
-        expect(html).toContain("mailto:laboon.app@gmail.com");
+        expect(html).toContain("mailto:contact@laboon-app.com");
       });
 
       it("uses absolute https URLs for images", () => {
