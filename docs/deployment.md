@@ -55,12 +55,14 @@ Step by step in [integrations/listmonk.md](integrations/listmonk.md#setup-in-lis
 - [x] listmonk: opt-in system template, FR/EN (volume `listmonk-templates`, `--static-dir`, 2026-11-07).
 - [ ] listmonk: public subscription page on, four double opt-in lists, `contact-message` template, API user
       `laboon-website`.
-- [ ] Vercel staging: `LISTMONK_*` variables (staging lists), remove the `BREVO_*` ones, redeploy.
+- [x] Vercel: `BREVO_*` variables removed, staging and production (2026-12-11).
+- [ ] Vercel staging: `LISTMONK_*` variables (staging lists), redeploy.
       Test: sign up (new address, then the same one with the other box), confirm, send a contact message and
       answer it from the inbox.
 - [ ] Vercel production: same with the production lists, after the release.
 - [ ] listmonk: Laboon theme on the public pages, logo and favicon ([listmonk-theme.md](features/listmonk-theme.md#put-it-in-listmonk)).
-- [ ] Import the Brevo contacts, then cancel Brevo ([Leaving Brevo](integrations/listmonk.md#leaving-brevo)).
+- [x] Import the Brevo contacts into listmonk (2026-12-11).
+- [x] Cancel Brevo (2026-12-11, [Leaving Brevo](integrations/listmonk.md#leaving-brevo)).
 
 ## 2. GitHub — ✅ done (2026-06-14, moved 2026-10-05)
 
