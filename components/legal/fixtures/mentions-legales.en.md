@@ -4,7 +4,7 @@ In accordance with Articles 6-III and 19 of French Law No. 2004-575 of 21 June 2
 
 - Name: Lopez Mathieu
 - Address: 3 Rue du Colonel Sebanne 69600 Oullins, France
-- Contact email: [laboon.app@gmail.com](mailto:laboon.app@gmail.com)
+- Contact email: [contact@laboon-app.com](mailto:contact@laboon-app.com)
 - Host: OVH SAS, 2 rue Kellermann, 59100 Roubaix, France
 
 ## 2. Intellectual property

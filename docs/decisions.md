@@ -226,3 +226,13 @@ changes the stack, the architecture or a convention.
   with the API down is an HTTP 500 (not cached), never a blank 200.
 - **`revalidate = 300`** because it is the API's `Cache-Control: max-age`; the in-force version is computed by the API at
   read time, so a scheduled version shows up at most 5 minutes after its date, with no deployment.
+
+## 2026-12-11 — Single public contact address on the domain
+
+- **`contact@laboon-app.com` everywhere** (`CONTACT_EMAIL`, `lib/site.ts`): FAQ, home page structured data and the footer
+  of every e-mail (listmonk templates and the auth e-mails served by the site). It replaces `laboon.app@gmail.com`
+  (decision of 2026-10-05 above), now that the mailbox on the domain is live. Brevo is cancelled; listmonk is the only
+  e-mail tool.
+- **Legal texts are not in this repo**: their address is set in the back office (Laboon-Music/backoffice#231); the test
+  fixtures follow the published texts.
+- **`CONTACT_TO_EMAIL` unchanged**: it is the inbox receiving the contact form, not a public address.

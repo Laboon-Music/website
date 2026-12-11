@@ -4,7 +4,7 @@ Conformément au Règlement (UE) 2016/679 du Parlement européen et du Conseil (
 
 Laboon est édité à titre personnel par Mathieu Lopez (voir les mentions légales). Il est responsable du traitement des données personnelles collectées via l'application.
 
-Contact : [laboon.app@gmail.com](mailto:laboon.app@gmail.com)
+Contact : [contact@laboon-app.com](mailto:contact@laboon-app.com)
 
 ## 2. Données collectées
 
@@ -77,7 +77,7 @@ Conformément au RGPD, vous disposez des droits suivants :
 
 Vous pouvez corriger votre profil dans l'application. L'application ne propose pas encore d'export automatique : pour obtenir une copie de vos données, écrivez-nous. Nous répondons dans un délai d'un mois.
 
-Pour exercer ces droits : [laboon.app@gmail.com](mailto:laboon.app@gmail.com)
+Pour exercer ces droits : [contact@laboon-app.com](mailto:contact@laboon-app.com)
 
 Vous pouvez également introduire une réclamation auprès de la CNIL ([www.cnil.fr](https://www.cnil.fr)).
 
@@ -91,7 +91,7 @@ Profil, puis « Supprimer mon compte », puis confirmez. La suppression est imm�
 
 ### Sans ouvrir l'application :
 
-Écrivez à [laboon.app@gmail.com](mailto:laboon.app@gmail.com) depuis l'adresse e-mail de votre compte, en indiquant « Suppression de compte Laboon ». Nous supprimons le compte dans un délai d'un mois et vous confirmons par e-mail.
+Écrivez à [contact@laboon-app.com](mailto:contact@laboon-app.com) depuis l'adresse e-mail de votre compte, en indiquant « Suppression de compte Laboon ». Nous supprimons le compte dans un délai d'un mois et vous confirmons par e-mail.
 
 ### Ce qui est supprimé :
 

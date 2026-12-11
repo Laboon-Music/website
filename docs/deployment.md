@@ -85,8 +85,9 @@ Step by step in [integrations/listmonk.md](integrations/listmonk.md#setup-in-lis
 - **Actions**: workflows from outside contributors' PRs need approval.
 - **Security**: secret scanning + push protection, Dependabot alerts and
   security updates enabled.
-- **Organization** `Laboon-Music`: base permission _Read_, contact email
-  `laboon.app@gmail.com`.
+- **Organization** `Laboon-Music`: base permission _Read_, public contact
+  email `contact@laboon-app.com` (_Organization settings → Profile → Public
+  email_; was `laboon.app@gmail.com` until 2026-12-11).
 
 ### GitHub — Dependabot
 
@@ -118,6 +119,20 @@ Cloudflare, not OVH).
 - [ ] Wait until Vercel shows "Valid" + HTTPS.
 
 ## 5. Contact form
+
+The public address shown on the site and in every e-mail footer is
+`contact@laboon-app.com` (`CONTACT_EMAIL`, `lib/site.ts`, a code constant, not
+an env variable). After changing it:
+
+- [ ] `npm run emails`, commit `emails/dist/listmonk/**` and `public/emails/auth/*.html`
+      (the auth e-mails are served by the site: they update with the deploy).
+- [ ] listmonk, **prod and staging**: reload every regenerated template
+      (see [emails.md](features/emails.md)): `campaign.fr` / `campaign.en`,
+      every `transactional/<email>.fr` / `.en`, and the opt-in system template
+      `subscriber-optin.html` (static dir, [listmonk.md](integrations/listmonk.md) step 3).
+- [ ] Send a test e-mail and check the footer shows the new address.
+
+`CONTACT_TO_EMAIL` (the inbox receiving the form) is separate and unchanged.
 
 - [ ] Pick the receiving address (e.g. `contact@laboon-app.com`).
 - [ ] Add `CONTACT_TO_EMAIL` on prod **and** staging, Redeploy.
