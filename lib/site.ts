@@ -37,7 +37,7 @@ export function robotsFor(host: string | null | undefined): MetadataRoute.Robots
 }
 
 /** Official contact address shown in the legal documents (GDPR requests, etc.). */
-export const CONTACT_EMAIL = "laboon.app@gmail.com";
+export const CONTACT_EMAIL = "contact@laboon-app.com";
 
 /** Social networks. Every place that lists them (footer, contact, FAQ, structured data) reads this. */
 export const SOCIALS = [
