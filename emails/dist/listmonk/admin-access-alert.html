@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr">
+<body style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#000873;">
+<p>Bonjour {{ .Tx.Data.firstName }},</p>
+<p>{{ if eq .Tx.Data.action "disabled" }}{{ .Tx.Data.actorName }} a désactivé l’accès administrateur de {{ .Tx.Data.targetName }}. Ses sessions ont été fermées et un e-mail de changement de mot de passe lui a été envoyé.{{ else if eq .Tx.Data.action "enabled" }}{{ .Tx.Data.actorName }} a réactivé l’accès administrateur de {{ .Tx.Data.targetName }}.{{ else if eq .Tx.Data.action "revoked" }}{{ .Tx.Data.actorName }} a retiré l’accès administrateur de {{ .Tx.Data.targetName }}.{{ else if eq .Tx.Data.action "role_changed" }}{{ .Tx.Data.actorName }} a changé le rôle administrateur de {{ .Tx.Data.targetName }} : {{ if eq .Tx.Data.oldRole "owner" }}propriétaire{{ else if eq .Tx.Data.oldRole "admin" }}admin{{ else if eq .Tx.Data.oldRole "moderator" }}modérateur{{ else if eq .Tx.Data.oldRole "support" }}support{{ end }} → {{ if eq .Tx.Data.newRole "owner" }}propriétaire{{ else if eq .Tx.Data.newRole "admin" }}admin{{ else if eq .Tx.Data.newRole "moderator" }}modérateur{{ else if eq .Tx.Data.newRole "support" }}support{{ end }}.{{ end }}</p>
+{{ if .Tx.Data.reason }}<p><strong>Motif :</strong> {{ .Tx.Data.reason }}</p>{{ end }}
+<p><strong>Date :</strong> {{ .Tx.Data.at }}</p>
+<hr>
+<p>Tu reçois cet e-mail parce que tu es propriétaire du back office. Si ce changement n’était pas prévu, vérifie le journal d’audit et préviens les autres propriétaires.</p>
+</body>
+</html>

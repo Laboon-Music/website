@@ -6,8 +6,8 @@
 import { doIUseEmail } from "doiuse-email";
 import { describe, expect, it } from "vitest";
 import { AUTH_EMAILS } from "./auth";
-import { ALL_EMAILS, LISTMONK_EMAILS } from "./templates";
-import { LISTMONK_TRANSACTIONAL_EMAILS, TRANSACTIONAL_EMAILS } from "./transactional";
+import { LISTMONK_EMAILS } from "./templates";
+import { LISTMONK_TRANSACTIONAL_EMAILS } from "./transactional";
 
 const CLIENTS = ["gmail.*", "apple-mail.*", "outlook.*", "yahoo.*", "samsung-email.*"];
 
@@ -26,6 +26,8 @@ const ACCEPTED: Record<string, string> = {
     "hidden preheader: also hidden by max-height:0, opacity:0 and mso-hide:all",
   overflow: "hidden preheader, see display:none",
   opacity: "hidden preheader, see display:none",
+  "white-space":
+    "legal_change summary: without it the line breaks of the text collapse into spaces, the text stays complete",
 };
 
 /**
@@ -39,8 +41,6 @@ const SA_FONT_INVIS =
 const GMAIL_CLIP_BYTES = 102 * 1024;
 
 const EMAILS = [
-  ...ALL_EMAILS.map((e) => ({ name: e.file, html: e.html })),
-  ...TRANSACTIONAL_EMAILS.map((e) => ({ name: `transactional/${e.file}`, html: e.html })),
   ...LISTMONK_EMAILS.map((e) => ({ name: `listmonk/${e.file}`, html: e.html })),
   ...LISTMONK_TRANSACTIONAL_EMAILS.map((e) => ({
     name: `listmonk/transactional/${e.file}`,

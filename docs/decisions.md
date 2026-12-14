@@ -185,3 +185,54 @@ changes the stack, the architecture or a convention.
   `--static-dir`, not in the uploads volume (served publicly) nor inline in the compose (13 KB of HTML in the YAML).
 - **The opt-in click ends on listmonk's page**: listmonk cannot redirect to `/inscription-confirmee`, so the
   `signup_confirmed` event no longer fires. Kept the page for now (follow-up: link to it from listmonk's page).
+
+## 2026-11-08 — Laboon theme for listmonk's public pages
+
+- **Custom CSS pasted in listmonk** (_Settings → Appearance → Public_), kept in `listmonk/public.css`: no change on the
+  server. Rejected for now: overriding listmonk's HTML templates (`--static-dir`), heavier to keep in sync with
+  listmonk updates for little gain.
+- **Fonts served by the site** (`public/fonts`, open to other origins) rather than Google Fonts: no visitor request
+  to Google, as on the site.
+- **Colours copied, not generated**: a hand-written file stays readable to paste; a test keeps it equal to the tokens.
+
+## 2026-11-09 — Brevo templates removed
+
+- **listmonk is the only target of `emails/`**: neither the website nor the API sends through Brevo any more, so the
+  Brevo files and the `Syntax` switch of 2026-10-26 are gone. `emails/dist/listmonk/` keeps its address and its content.
+  The migration steps stay until the contacts are imported and Brevo is cancelled
+  ([Leaving Brevo](integrations/listmonk.md#leaving-brevo)).
+
+## 2026-11-17 — Legal texts rendered from Markdown with remark
+
+- **`remark-parse` + `unified` (regular dependencies), our own renderer** instead of `react-markdown`: the text must be
+  grouped into `Section`s by `##` heading, which is natural on the mdast tree and awkward through `react-markdown`'s
+  per-element components. `react-markdown` is built on the same parser, so the safety is the same.
+- **Safe by construction**: every mdast node is rendered by a whitelist, raw HTML nodes are dropped, links are limited to
+  `https:`, `mailto:` and `#anchor`, nothing uses `dangerouslySetInnerHTML`. The API validates the text at publication
+  too, but the site does not rely on it.
+- **Rejected**: `marked` / `markdown-it` (produce an HTML string, which would need `dangerouslySetInnerHTML` and a
+  sanitiser) and a hand-written parser (edge cases of the format).
+
+## 2026-11-17 — Legal pages read from the API, no copy in the repo
+
+- **The Laboon API is the only source of the legal texts.** `/cgu`, `/charte`, `/confidentialite`, `/mentions-legales` and
+  `/legal/<slug>` render the version in force; the TSX texts, the component registry and the hash procedure are gone. The
+  terms of sale (CGV) leave V1: no route, no sitemap entry, no footer link.
+- **Slug as a dynamic segment (`app/[lang]/[document]`)** instead of one folder per document: with an empty
+  `generateStaticParams`, Next renders nothing at build (the build never needs the API) and caches each page 300 s after
+  its first request. With static folders under `[lang]`, Next prerendered them at build, which failed when the API was
+  unreachable. Static routes win over the segment; any other slug is a 404 without calling the API.
+- **Failures throw, never render an error page**: a failed revalidation keeps the last valid page (ISR), a first request
+  with the API down is an HTTP 500 (not cached), never a blank 200.
+- **`revalidate = 300`** because it is the API's `Cache-Control: max-age`; the in-force version is computed by the API at
+  read time, so a scheduled version shows up at most 5 minutes after its date, with no deployment.
+
+## 2026-12-11 — Single public contact address on the domain
+
+- **`contact@laboon-app.com` everywhere** (`CONTACT_EMAIL`, `lib/site.ts`): FAQ, home page structured data and the footer
+  of every e-mail (listmonk templates and the auth e-mails served by the site). It replaces `laboon.app@gmail.com`
+  (decision of 2026-10-05 above), now that the mailbox on the domain is live. Brevo is cancelled; listmonk is the only
+  e-mail tool.
+- **Legal texts are not in this repo**: their address is set in the back office (Laboon-Music/backoffice#231); the test
+  fixtures follow the published texts.
+- **`CONTACT_TO_EMAIL` unchanged**: it is the inbox receiving the contact form, not a public address.

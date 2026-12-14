@@ -2,20 +2,19 @@ import { describe, expect, it } from "vitest";
 import { LOCALES } from "../lib/i18n";
 import {
   LISTMONK_TRANSACTIONAL_EMAILS,
-  TRANSACTIONAL_EMAILS,
   TRANSACTIONAL_NAMES,
   TRANSACTIONAL_PARAMS,
 } from "./transactional";
 
 describe("transactional templates", () => {
   it("has one template per e-mail and language", () => {
-    expect(TRANSACTIONAL_EMAILS).toHaveLength(
+    expect(LISTMONK_TRANSACTIONAL_EMAILS).toHaveLength(
       TRANSACTIONAL_NAMES.length * LOCALES.length,
     );
-    expect(TRANSACTIONAL_NAMES).toHaveLength(6);
+    expect(TRANSACTIONAL_NAMES).toHaveLength(14);
   });
 
-  describe.each(TRANSACTIONAL_EMAILS)(
+  describe.each(LISTMONK_TRANSACTIONAL_EMAILS)(
     "$name ($locale)",
     ({ name, locale, subject, html }) => {
       const params = TRANSACTIONAL_PARAMS[name];
@@ -24,15 +23,20 @@ describe("transactional templates", () => {
         expect(html).toContain(`<html lang="${locale}"`);
       });
 
-      it("uses exactly its params, nothing else from Brevo", () => {
+      it("uses exactly its params, nothing else from listmonk", () => {
+        // The subject is rendered by listmonk as a template too (`subjectPrefix`).
         const used = new Set(
-          [...html.matchAll(/\{\{\s*([^}]*?)\s*\}\}/g)].map((m) => m[1]),
+          [...`${subject}${html}`.matchAll(/\{\{\s*([^}]*?)\s*\}\}/g)]
+            .map((m) => m[1])
+            // The only control actions allowed: `if` on one of its params, and its `end`.
+            .filter((action) => action !== "end")
+            .map((action) => action.replace(/^if /, "")),
         );
-        expect([...used].sort()).toEqual(params.map((x) => `params.${x}`).sort());
+        expect([...used].sort()).toEqual(params.map((x) => `.Tx.Data.${x}`).sort());
       });
 
-      it("never uses contact attributes, the safe filter or a tracking pixel", () => {
-        expect(html).not.toMatch(/contact\./);
+      it("never uses subscriber attributes, the safe filter or a tracking pixel", () => {
+        expect(html).not.toMatch(/\.Subscriber/);
         expect(html).not.toMatch(/\|\s*safe/);
         expect(html).not.toMatch(/<img[^>]*width="1"/);
       });
@@ -42,7 +46,7 @@ describe("transactional templates", () => {
       });
 
       if (params.includes("link")) {
-        it("links only through params.link, on the button and as text", () => {
+        it("links only through .Tx.Data.link, on the button and as text", () => {
           const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
           const actionHrefs = hrefs.filter(
             (h) =>
@@ -51,33 +55,84 @@ describe("transactional templates", () => {
               ),
           );
           expect(actionHrefs.length).toBeGreaterThanOrEqual(2);
-          expect(new Set(actionHrefs)).toEqual(new Set(["{{ params.link }}"]));
-          expect(html).toContain(`>{{ params.link }}</a>`);
+          expect(new Set(actionHrefs)).toEqual(new Set(["{{ .Tx.Data.link }}"]));
+          expect(html).toContain(`>{{ .Tx.Data.link }}</a>`);
         });
       }
     },
   );
-});
 
-describe("listmonk transactional templates", () => {
-  it("are the Brevo ones with listmonk variables", () => {
-    expect(LISTMONK_TRANSACTIONAL_EMAILS).toHaveLength(TRANSACTIONAL_EMAILS.length);
-    LISTMONK_TRANSACTIONAL_EMAILS.forEach((lm, i) => {
-      const brevo = TRANSACTIONAL_EMAILS[i];
-      expect(lm.file).toBe(brevo.file);
-      expect(lm.subject).toBe(brevo.subject);
-      expect(lm.html).toBe(
-        brevo.html.replace(/\{\{ params\.(\w+) \}\}/g, "{{ .Tx.Data.$1 }}"),
-      );
+  describe("moderation", () => {
+    const moderation = LISTMONK_TRANSACTIONAL_EMAILS.filter((e) =>
+      e.name.startsWith("moderation_"),
+    );
+
+    it("covers the five sanction e-mails in both languages", () => {
+      expect(moderation).toHaveLength(10);
+    });
+
+    it.each(moderation)(
+      "$name ($locale) starts its subject with the prefix and shows the appeal address as text only",
+      ({ subject, html }) => {
+        expect(subject.startsWith("{{ .Tx.Data.subjectPrefix }}")).toBe(true);
+        expect(html).toContain("{{ .Tx.Data.appealEmail }}");
+        expect(html).not.toMatch(/="[^"]*\{\{[^"]*"/);
+      },
+    );
+
+    it.each(moderation.filter((e) => e.locale === "fr"))(
+      "$name (fr) speaks to the user with tu, never vous",
+      ({ html }) => {
+        expect(html).not.toMatch(/\b(vous|votre|vos)\b/i);
+        expect(html).toContain("ton compte");
+      },
+    );
+
+    it("shows the end date of a suspension and no content for a lifted sanction", () => {
+      for (const e of moderation) {
+        const has = (x: string) => e.html.includes(`{{ .Tx.Data.${x} }}`);
+        expect(has("untilDate")).toBe(e.name === "moderation_suspension");
+        expect(has("content")).toBe(!e.name.endsWith("_lifted"));
+      }
     });
   });
 
-  it.each(LISTMONK_TRANSACTIONAL_EMAILS)(
-    "$name ($locale) uses only .Tx.Data",
-    ({ html }) => {
-      const used = [...html.matchAll(/\{\{\s*([^}]*?)\s*\}\}/g)].map((m) => m[1]);
-      expect(used.length).toBeGreaterThan(0);
-      for (const v of used) expect(v).toMatch(/^\.Tx\.Data\.\w+$/);
-    },
-  );
+  describe("venue_claim_code", () => {
+    const claim = LISTMONK_TRANSACTIONAL_EMAILS.filter(
+      (e) => e.name === "venue_claim_code",
+    );
+
+    it.each(claim)(
+      "$name ($locale) shows the code as text, with no link, and a subject with the prefix",
+      ({ subject, html }) => {
+        expect(subject.startsWith("{{ .Tx.Data.subjectPrefix }}")).toBe(true);
+        expect(html).toContain(">{{ .Tx.Data.code }}</p>");
+        expect(html).not.toMatch(/="[^"]*\{\{[^"]*"/);
+      },
+    );
+
+    it("speaks to the user with tu, never vous", () => {
+      const fr = claim.find((e) => e.locale === "fr")!;
+      expect(fr.html).not.toMatch(/\b(vous|votre|vos)\b/i);
+    });
+  });
+
+  describe("legal_change", () => {
+    const [fr, en] = ["fr", "en"].map((l) =>
+      LISTMONK_TRANSACTIONAL_EMAILS.find(
+        (e) => e.name === "legal_change" && e.locale === l,
+      )!,
+    );
+
+    it("starts its subject with the prefix the API sends", () => {
+      expect(fr.subject.startsWith("{{ .Tx.Data.subjectPrefix }}")).toBe(true);
+      expect(en.subject.startsWith("{{ .Tx.Data.subjectPrefix }}")).toBe(true);
+    });
+
+    it("shows the summary as escaped text that keeps its line breaks", () => {
+      for (const { html } of [fr, en]) {
+        expect(html).toMatch(/white-space:pre-line;">\{\{ \.Tx\.Data\.summary \}\}<\/p>/);
+      }
+    });
+  });
 });

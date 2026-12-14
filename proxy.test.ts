@@ -44,6 +44,7 @@ describe("language routing", () => {
     "/faq/embed",
     "/contact/embed",
     "/legal/cgu",
+    "/legal/cgu/1",
     "/reset-password",
     "/confirm-email",
   ])("picks the language of %s from ?lang=", (path) => {
@@ -63,5 +64,9 @@ describe("proxy matcher", () => {
   it("leaves the e-mail templates loaded by the auth server alone (no language rewrite)", () => {
     expect(matches("/emails/auth/recovery.html")).toBe(false);
     expect(matches("/contact")).toBe(true);
+  });
+
+  it("leaves the fonts loaded by listmonk alone", () => {
+    expect(matches("/fonts/sora-latin.woff2")).toBe(false);
   });
 });

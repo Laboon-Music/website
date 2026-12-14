@@ -1,15 +1,13 @@
-// The transactional e-mails sent by the Laboon API through Brevo templates (one template per e-mail and language,
-// api#99), also generated for listmonk (`{{ .Tx.Data.… }}`, escaped by its Go templates). Only the variables the API
-// sends are used: no contact attributes, no `safe` filter (Brevo
-// escapes params, so a first name holding HTML shows as text), no tracking pixel. Links come only from
-// `{{ params.link }}`. Wording from the API's resources/lang/{fr,en}/emails.json. See docs/features/emails.md.
+// The transactional e-mails sent by the Laboon API through listmonk templates (one template per e-mail and language,
+// api#99). Only the variables the API sends are used (`{{ .Tx.Data.… }}`): no subscriber attributes, no `safe` filter
+// (listmonk's Go templates escape them, so a first name holding HTML shows as text), no tracking pixel. Links come only
+// from `{{ .Tx.Data.link }}`. Wording from the API's resources/lang/{fr,en}/emails.json. See docs/features/emails.md.
 
 import { LOCALES, type Locale } from "../lib/i18n.ts";
-import { COLORS, button, p, renderEmail, small, title } from "./layout.ts";
-import { BREVO, LISTMONK, type Syntax } from "./syntax.ts";
+import { COLORS, STYLE, button, p, renderEmail, small, title } from "./layout.ts";
+import { LISTMONK } from "./syntax.ts";
 
-// The texts are written once with this marker, replaced by the syntax of the tool when the e-mail is rendered.
-const v = (name: string) => `%%${name}%%`;
+const v = LISTMONK.param;
 const gap = `<div style="height:20px;line-height:20px;">&nbsp;</div>`;
 
 type Texts = {
@@ -20,9 +18,21 @@ type Texts = {
   forgot?: string;
   button?: string;
   expiry?: string;
-  ignore: string;
+  /** Label of the summary block, which shows `summary` (admin text, line breaks kept, escaped by listmonk). */
+  summaryLabel?: string;
+  /** Moderation: label of the line showing `reason` (label and value on one line, line breaks kept). */
+  reasonLabel?: string;
+  /** Moderation: label of the line showing `content`, which may be empty (no linked report). */
+  contentLabel?: string;
+  /** Moderation: closing paragraph, with the appeal address shown as text only (never in an href). */
+  appeal?: string;
+  /** Line after the button, for an e-mail that needs no "ignore it" line. */
+  notice?: string;
+  ignore?: string;
   warningLead?: string;
   warning?: string;
+  /** Venue claim: the e-mail shows the one-time `code` in a large block, no link. */
+  code?: boolean;
 };
 
 const COMMON = {
@@ -100,6 +110,77 @@ const TEXTS = {
       warning:
         ", vérifie les moyens de connexion de ton compte depuis l’application, change ton mot de passe et contacte-nous.",
     },
+    legal_change: {
+      subject: `${v("subjectPrefix")}Mise à jour : ${v("documentTitle")}, à partir du ${v("effectiveDate")}`,
+      preheader: "Découvre ce qui change et à partir de quand.",
+      title: `Mise à jour : ${v("documentTitle")}`,
+      body: `Le document « ${v("documentTitle")} » change à partir du ${v("effectiveDate")}.`,
+      summaryLabel: "Ce qui change :",
+      button: "Lire la nouvelle version",
+      notice:
+        "Ces changements s’appliquent à partir de cette date. Si une nouvelle acceptation est nécessaire, l’application te la demandera.",
+    },
+    moderation_warning: {
+      subject: `${v("subjectPrefix")}Avertissement concernant ton compte Laboon`,
+      preheader: "Notre équipe de modération t’a envoyé un avertissement.",
+      title: "Avertissement",
+      body: "Notre équipe de modération a examiné un contenu de ton compte qui ne respecte pas la charte Laboon. Ceci est un avertissement : ton compte reste actif. Des manquements répétés peuvent entraîner une suspension ou une fermeture de ton compte.",
+      reasonLabel: "Motif :",
+      contentLabel: "Contenu concerné :",
+      appeal: `Tu peux contester cette décision en écrivant à ${v("appealEmail")}.`,
+    },
+    moderation_suspension: {
+      subject: `${v("subjectPrefix")}Ton compte Laboon est suspendu`,
+      preheader: "Ton compte est suspendu temporairement.",
+      title: "Compte suspendu",
+      body: `Après une décision de notre équipe de modération, ton compte Laboon est suspendu jusqu’au ${v("untilDate")} (heure UTC). Pendant la suspension, tu ne peux plus te connecter, et ton profil et tes annonces sont masqués. Ton compte revient automatiquement à la date de fin.`,
+      reasonLabel: "Motif :",
+      contentLabel: "Contenu concerné :",
+      appeal: `Tu peux contester cette décision en écrivant à ${v("appealEmail")}.`,
+    },
+    moderation_suspension_lifted: {
+      subject: `${v("subjectPrefix")}La suspension de ton compte Laboon est levée`,
+      preheader: "Tu peux te reconnecter à ton compte.",
+      title: "Suspension levée",
+      body: "La suspension de ton compte Laboon est levée. Tu peux te reconnecter, et ton profil et tes annonces sont de nouveau visibles.",
+      reasonLabel: "Motif de la suspension :",
+      appeal: `Une question sur cette décision ? Écris-nous à ${v("appealEmail")}.`,
+    },
+    moderation_ban: {
+      subject: `${v("subjectPrefix")}Ton compte Laboon a été fermé`,
+      preheader: "Ton compte a été fermé définitivement.",
+      title: "Compte fermé",
+      body: "Après une décision de notre équipe de modération, ton compte Laboon a été fermé définitivement. Tu ne peux plus te connecter ni créer un nouveau compte.",
+      reasonLabel: "Motif :",
+      contentLabel: "Contenu concerné :",
+      appeal: `Tu peux contester cette décision en écrivant à ${v("appealEmail")}.`,
+    },
+    moderation_ban_lifted: {
+      subject: `${v("subjectPrefix")}Ton compte Laboon est rétabli`,
+      preheader: "Tu peux de nouveau te connecter à ton compte.",
+      title: "Compte rétabli",
+      body: "Après un nouvel examen de notre équipe de modération, la fermeture de ton compte Laboon est levée. Tu peux te reconnecter, et ton profil et tes annonces sont de nouveau visibles. Les groupes que tu as quittés à la fermeture ne sont pas restaurés.",
+      reasonLabel: "Motif :",
+      appeal: `Une question sur cette décision ? Écris-nous à ${v("appealEmail")}.`,
+    },
+    account_deleted: {
+      subject: `${v("subjectPrefix")}Ton compte Laboon a été supprimé`,
+      preheader: "Ton compte et ses données ont été supprimés.",
+      title: "Compte supprimé",
+      body: "À ta demande ou après une décision de notre équipe, ton compte Laboon et ses données ont été supprimés. Tes messages restent visibles de leurs destinataires, sans ton nom.",
+      reasonLabel: "Motif :",
+      appeal: `Une question sur cette suppression ? Écris-nous à ${v("appealEmail")}.`,
+    },
+    venue_claim_code: {
+      subject: `${v("subjectPrefix")}Ton code pour revendiquer ${v("venueName")} sur Laboon`,
+      preheader: "Saisis ce code dans l’application pour confirmer ton adresse.",
+      title: "Revendiquer ton lieu",
+      body: `Tu as demandé à revendiquer la fiche de « ${v("venueName")} » sur Laboon. Pour confirmer que cette adresse est bien celle du lieu, saisis ce code dans l’application :`,
+      code: true,
+      expiry: `Ce code est valable ${v("expiresIn")} et ne sert qu’une fois.`,
+      ignore:
+        "Si tu n’es pas à l’origine de cette demande, ignore cet email : personne ne peut revendiquer la fiche sans ce code.",
+    },
   },
   en: {
     confirm_signup: {
@@ -159,6 +240,77 @@ const TEXTS = {
       warning:
         ", check the sign-in methods of your account from the app, change your password and contact us.",
     },
+    legal_change: {
+      subject: `${v("subjectPrefix")}Update: ${v("documentTitle")}, from ${v("effectiveDate")}`,
+      preheader: "See what changes and when.",
+      title: `Update: ${v("documentTitle")}`,
+      body: `Our document “${v("documentTitle")}” changes on ${v("effectiveDate")}.`,
+      summaryLabel: "What changes:",
+      button: "Read the new version",
+      notice:
+        "These changes apply from that date. If you need to accept the new version, the app will ask you.",
+    },
+    moderation_warning: {
+      subject: `${v("subjectPrefix")}A warning about your Laboon account`,
+      preheader: "Our moderation team sent you a warning.",
+      title: "Warning",
+      body: "Our moderation team reviewed content on your account that breaks the Laboon charter. This is a warning: your account stays active. Repeated breaches may lead to a suspension or to your account being closed.",
+      reasonLabel: "Reason:",
+      contentLabel: "Content concerned:",
+      appeal: `You can contest this decision by writing to ${v("appealEmail")}.`,
+    },
+    moderation_suspension: {
+      subject: `${v("subjectPrefix")}Your Laboon account is suspended`,
+      preheader: "Your account is temporarily suspended.",
+      title: "Account suspended",
+      body: `Following a decision by our moderation team, your Laboon account is suspended until ${v("untilDate")} (UTC). During the suspension you cannot sign in, and your profile and ads are hidden. Your account comes back automatically on the end date.`,
+      reasonLabel: "Reason:",
+      contentLabel: "Content concerned:",
+      appeal: `You can contest this decision by writing to ${v("appealEmail")}.`,
+    },
+    moderation_suspension_lifted: {
+      subject: `${v("subjectPrefix")}The suspension of your Laboon account is lifted`,
+      preheader: "You can sign in to your account again.",
+      title: "Suspension lifted",
+      body: "The suspension of your Laboon account is lifted. You can sign in again, and your profile and ads are visible again.",
+      reasonLabel: "Reason for the suspension:",
+      appeal: `Questions about this decision? Write to us at ${v("appealEmail")}.`,
+    },
+    moderation_ban: {
+      subject: `${v("subjectPrefix")}Your Laboon account has been closed`,
+      preheader: "Your account has been closed permanently.",
+      title: "Account closed",
+      body: "Following a decision by our moderation team, your Laboon account has been closed permanently. You can no longer sign in or create a new account.",
+      reasonLabel: "Reason:",
+      contentLabel: "Content concerned:",
+      appeal: `You can contest this decision by writing to ${v("appealEmail")}.`,
+    },
+    moderation_ban_lifted: {
+      subject: `${v("subjectPrefix")}Your Laboon account has been restored`,
+      preheader: "You can sign in to your account again.",
+      title: "Account restored",
+      body: "After a new review by our moderation team, the closure of your Laboon account has been lifted. You can sign in again, and your profile and ads are visible again. The bands you left when the account was closed are not restored.",
+      reasonLabel: "Reason:",
+      appeal: `Questions about this decision? Write to us at ${v("appealEmail")}.`,
+    },
+    account_deleted: {
+      subject: `${v("subjectPrefix")}Your Laboon account has been deleted`,
+      preheader: "Your account and its data have been deleted.",
+      title: "Account deleted",
+      body: "At your request or following a decision by our team, your Laboon account and its data have been deleted. Your messages remain visible to their recipients, without your name.",
+      reasonLabel: "Reason:",
+      appeal: `Questions about this deletion? Write to us at ${v("appealEmail")}.`,
+    },
+    venue_claim_code: {
+      subject: `${v("subjectPrefix")}Your code to claim ${v("venueName")} on Laboon`,
+      preheader: "Enter this code in the app to confirm your address.",
+      title: "Claim your venue",
+      body: `You asked to claim the page of “${v("venueName")}” on Laboon. To confirm that this address belongs to the venue, enter this code in the app:`,
+      code: true,
+      expiry: `This code is valid for ${v("expiresIn")} and can be used only once.`,
+      ignore:
+        "If you did not ask for this, you can ignore this email: nobody can claim the page without this code.",
+    },
   },
 } satisfies Record<Locale, Record<string, Texts>>;
 
@@ -172,13 +324,37 @@ export const TRANSACTIONAL_PARAMS: Record<TransactionalName, string[]> = {
   password_changed: ["firstName"],
   sign_in_method_added: ["firstName", "providerName", "date"],
   sign_in_method_removed: ["firstName", "providerName", "date"],
+  // `subjectPrefix` is in the subject (listmonk renders it as a template), the others in the body.
+  legal_change: [
+    "subjectPrefix",
+    "firstName",
+    "documentTitle",
+    "summary",
+    "effectiveDate",
+    "link",
+  ],
+  // Moderation (api#143): `subjectPrefix` in the subject; `reason` and `content` are admin text, `appealEmail` is shown
+  // as text only (a variable is never an attribute but `link`).
+  moderation_warning: ["subjectPrefix", "firstName", "reason", "content", "appealEmail"],
+  moderation_suspension: [
+    "subjectPrefix",
+    "firstName",
+    "reason",
+    "content",
+    "untilDate",
+    "appealEmail",
+  ],
+  moderation_suspension_lifted: ["subjectPrefix", "firstName", "reason", "appealEmail"],
+  moderation_ban: ["subjectPrefix", "firstName", "reason", "content", "appealEmail"],
+  moderation_ban_lifted: ["subjectPrefix", "firstName", "reason", "appealEmail"],
+  // Deletion of the account by an admin (api#508): `reason` is admin text, `appealEmail` is shown as text only.
+  account_deleted: ["subjectPrefix", "firstName", "reason", "appealEmail"],
+  // Claim of a venue by an address on its website domain (api#672): `code` is the one-time code, shown as text only (no
+  // link), `venueName` the public name of the venue, `expiresIn` written by the API in the language of the e-mail.
+  venue_claim_code: ["subjectPrefix", "firstName", "venueName", "code", "expiresIn"],
 };
 
-export function transactional(
-  name: TransactionalName,
-  locale: Locale,
-  syntax: Syntax = BREVO,
-): string {
+export function transactional(name: TransactionalName, locale: Locale): string {
   const t: Texts = TEXTS[locale][name];
   const c = COMMON[locale];
   const link = v("link");
@@ -193,10 +369,35 @@ export function transactional(
         ),
       ]
     : [];
+  const summary = t.summaryLabel
+    ? [
+        p(`<strong>${t.summaryLabel}</strong>`).replace(
+          "margin:0 0 16px",
+          "margin:0 0 4px",
+        ),
+        `<p class="tx" style="${STYLE.text}white-space:pre-line;">${v("summary")}</p>`,
+      ]
+    : [];
+  const line = (label: string, value: string) =>
+    `<p class="tx" style="${STYLE.text}white-space:pre-line;"><strong>${label}</strong> ${value}</p>`;
+  const moderation = [
+    ...(t.reasonLabel ? [line(t.reasonLabel, v("reason"))] : []),
+    // Without a linked report the API sends an empty `content`: the line is left out (Go template condition).
+    ...(t.contentLabel
+      ? [`{{ if .Tx.Data.content }}${line(t.contentLabel, v("content"))}{{ end }}`]
+      : []),
+    ...(t.appeal ? [p(t.appeal)] : []),
+  ];
+  const codeBlock = t.code
+    ? [
+        `<p class="tx" style="${STYLE.text}font-size:32px;line-height:40px;font-weight:700;letter-spacing:8px;margin:0 0 20px;">${v("code")}</p>`,
+        ...(t.expiry ? [small(t.expiry)] : []),
+      ]
+    : [];
   const warning = t.warningLead
     ? [p(`<strong>${t.warningLead}</strong>${t.warning}`)]
     : [];
-  const html = renderEmail(
+  return renderEmail(
     {
       preheader: t.preheader,
       body: [
@@ -204,8 +405,12 @@ export function transactional(
         gap,
         p(c.greeting),
         p(t.body),
+        ...summary,
+        ...moderation,
+        ...codeBlock,
         ...action,
-        small(t.ignore),
+        ...(t.notice ? [p(t.notice)] : []),
+        ...(t.ignore ? [small(t.ignore)] : []),
         ...warning,
         p(c.signature),
       ].join("\n"),
@@ -213,7 +418,6 @@ export function transactional(
     },
     locale,
   );
-  return html.replace(/%%(\w+)%%/g, (_, param: string) => syntax.param(param));
 }
 
 export const transactionalSubject = (name: TransactionalName, locale: Locale) =>
@@ -223,19 +427,13 @@ export const TRANSACTIONAL_NAMES = Object.keys(
   TRANSACTIONAL_PARAMS,
 ) as TransactionalName[];
 
-const transactionalEmails = (syntax: Syntax) =>
-  LOCALES.flatMap((locale) =>
-    TRANSACTIONAL_NAMES.map((name) => ({
-      file: `${name}.${locale}.html`,
-      name,
-      locale,
-      subject: transactionalSubject(name, locale),
-      html: transactional(name, locale, syntax),
-    })),
-  );
-
-/** emails/dist/transactional/<name>.<lang>.html, to paste in Brevo with the subject from subjects.md. */
-export const TRANSACTIONAL_EMAILS = transactionalEmails(BREVO);
-
 /** emails/dist/listmonk/transactional/<name>.<lang>.html, listmonk "transactional" templates. */
-export const LISTMONK_TRANSACTIONAL_EMAILS = transactionalEmails(LISTMONK);
+export const LISTMONK_TRANSACTIONAL_EMAILS = LOCALES.flatMap((locale) =>
+  TRANSACTIONAL_NAMES.map((name) => ({
+    file: `${name}.${locale}.html`,
+    name,
+    locale,
+    subject: transactionalSubject(name, locale),
+    html: transactional(name, locale),
+  })),
+);

@@ -30,16 +30,16 @@ Set them in Vercel → project → _Settings → Environment Variables_, on **bo
 projects, then **Redeploy** (a variable is only picked up by a new build).
 Full list with comments: [`.env.example`](../.env.example).
 
-| Variable                                                    | Feature                 | Notes                                                                      |
-| ----------------------------------------------------------- | ----------------------- | -------------------------------------------------------------------------- |
-| `LISTMONK_URL` / `LISTMONK_API_USER` / `LISTMONK_API_TOKEN` | signup, contact         | [listmonk.md](integrations/listmonk.md)                                    |
-| `LISTMONK_LIST_ID_LAUNCH` / `LISTMONK_LIST_ID_BETA`         | signup                  | one pair of lists per environment                                          |
-| `LISTMONK_CONTACT_TEMPLATE_ID`                              | contact                 | transactional template `contact-message`                                   |
-| `CONTACT_TO_EMAIL`                                          | contact                 | inbox receiving messages                                                   |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY`   | anti-bot                | _Production_ environment only                                              |
-| `NEXT_PUBLIC_API_URL`                                       | account links           | Laboon API base URL with `/v1` (+ site origin in the API's `CORS_ORIGINS`) |
-| `NEXT_PUBLIC_API_STAGING_KEY`                               | account links (staging) | value of the `X-Laboon-Staging` header (staging only; empty in production) |
-| `SENTRY_DSN`                                                | error alerts            | same value on both projects (environments are told apart automatically)    |
+| Variable                                                    | Feature                                 | Notes                                                                      |
+| ----------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------- |
+| `LISTMONK_URL` / `LISTMONK_API_USER` / `LISTMONK_API_TOKEN` | signup, contact                         | [listmonk.md](integrations/listmonk.md)                                    |
+| `LISTMONK_LIST_ID_LAUNCH` / `LISTMONK_LIST_ID_BETA`         | signup                                  | one pair of lists per environment                                          |
+| `LISTMONK_CONTACT_TEMPLATE_ID`                              | contact                                 | transactional template `contact-message`                                   |
+| `CONTACT_TO_EMAIL`                                          | contact                                 | inbox receiving messages                                                   |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY`   | anti-bot                                | _Production_ environment only                                              |
+| `NEXT_PUBLIC_API_URL`                                       | account links, legal versions           | Laboon API base URL with `/v1` (+ site origin in the API's `CORS_ORIGINS`) |
+| `NEXT_PUBLIC_API_STAGING_KEY`                               | account links, legal versions (staging) | value of the `X-Laboon-Staging` header (staging only; empty in production) |
+| `SENTRY_DSN`                                                | error alerts                            | same value on both projects (environments are told apart automatically)    |
 
 Online, a missing variable makes the related form show an error (never a
 fake success). Locally, missing listmonk variables = dry run.
@@ -55,11 +55,14 @@ Step by step in [integrations/listmonk.md](integrations/listmonk.md#setup-in-lis
 - [x] listmonk: opt-in system template, FR/EN (volume `listmonk-templates`, `--static-dir`, 2026-11-07).
 - [ ] listmonk: public subscription page on, four double opt-in lists, `contact-message` template, API user
       `laboon-website`.
-- [ ] Vercel staging: `LISTMONK_*` variables (staging lists), remove the `BREVO_*` ones, redeploy.
+- [x] Vercel: `BREVO_*` variables removed, staging and production (2026-12-11).
+- [ ] Vercel staging: `LISTMONK_*` variables (staging lists), redeploy.
       Test: sign up (new address, then the same one with the other box), confirm, send a contact message and
       answer it from the inbox.
 - [ ] Vercel production: same with the production lists, after the release.
-- [ ] Import the Brevo contacts, then cancel Brevo ([Leaving Brevo](integrations/listmonk.md#leaving-brevo)).
+- [ ] listmonk: Laboon theme on the public pages, logo and favicon ([listmonk-theme.md](features/listmonk-theme.md#put-it-in-listmonk)).
+- [x] Import the Brevo contacts into listmonk (2026-12-11).
+- [x] Cancel Brevo (2026-12-11, [Leaving Brevo](integrations/listmonk.md#leaving-brevo)).
 
 ## 2. GitHub — ✅ done (2026-06-14, moved 2026-10-05)
 
@@ -82,8 +85,9 @@ Step by step in [integrations/listmonk.md](integrations/listmonk.md#setup-in-lis
 - **Actions**: workflows from outside contributors' PRs need approval.
 - **Security**: secret scanning + push protection, Dependabot alerts and
   security updates enabled.
-- **Organization** `Laboon-Music`: base permission _Read_, contact email
-  `laboon.app@gmail.com`.
+- **Organization** `Laboon-Music`: base permission _Read_, public contact
+  email `contact@laboon-app.com` (_Organization settings → Profile → Public
+  email_; was `laboon.app@gmail.com` until 2026-12-11).
 
 ### GitHub — Dependabot
 
@@ -115,6 +119,20 @@ Cloudflare, not OVH).
 - [ ] Wait until Vercel shows "Valid" + HTTPS.
 
 ## 5. Contact form
+
+The public address shown on the site and in every e-mail footer is
+`contact@laboon-app.com` (`CONTACT_EMAIL`, `lib/site.ts`, a code constant, not
+an env variable). After changing it:
+
+- [ ] `npm run emails`, commit `emails/dist/listmonk/**` and `public/emails/auth/*.html`
+      (the auth e-mails are served by the site: they update with the deploy).
+- [ ] listmonk, **prod and staging**: reload every regenerated template
+      (see [emails.md](features/emails.md)): `campaign.fr` / `campaign.en`,
+      every `transactional/<email>.fr` / `.en`, and the opt-in system template
+      `subscriber-optin.html` (static dir, [listmonk.md](integrations/listmonk.md) step 3).
+- [ ] Send a test e-mail and check the footer shows the new address.
+
+`CONTACT_TO_EMAIL` (the inbox receiving the form) is separate and unchanged.
 
 - [ ] Pick the receiving address (e.g. `contact@laboon-app.com`).
 - [ ] Add `CONTACT_TO_EMAIL` on prod **and** staging, Redeploy.
@@ -183,8 +201,8 @@ Free plan is enough. Sentry emails you when a signup or contact message fails.
 
 ## GDPR / legal
 
-- [ ] Fill the `[à compléter]` placeholders of the legal documents before the
-      public launch ([legal-documents.md](features/legal-documents.md)).
+- [ ] Publish the legal documents from the back office before the public launch
+      ([legal-documents.md](features/legal-documents.md#publish-or-change-a-legal-text)).
 
 ## Local machine notes
 

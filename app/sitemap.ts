@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { GUIDE_SLUGS } from "@/content/fr/guides";
 import { INSTRUMENT_SLUGS } from "@/content/fr/instruments";
-import { LEGAL_SLUGS } from "@/components/legal/registry";
+import { LEGAL_SLUGS } from "@/lib/legal-slugs";
 import { LOCALES, localePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 
