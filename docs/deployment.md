@@ -12,6 +12,37 @@ this page — when in doubt, check the Vercel / Cloudflare dashboards.
    with **"Create a merge commit"**
    (never squash) → Vercel deploys **production**.
 
+### Keep `main` and `staging` sharing history
+
+A squash (or rebase) of the release, or a hotfix merged straight into `main`,
+puts commits on `main` that `staging` does not have: the next release PR then
+conflicts, even when the content is the same. This happened with the hotfixes
+of 2026-12-08 → 12-11 and the squashed release #102 (2026-12-14).
+
+- **Repo setting**: _Settings → General → Pull Requests → Allow merge
+  commits_ must stay **on** (it was off until 2026-12-14, which forced squash
+  merges). Squash stays on for feature PRs into `staging`.
+- **After a hotfix on `main`**, or a release that was squashed by mistake:
+  check that the branches only differ by history, then sync `main` back into
+  `staging` without changing any file:
+
+  ```bash
+  git fetch origin
+  git diff origin/main origin/staging --stat   # only staging-side changes expected
+  git switch -c chore/sync-main-into-staging-YYYY-MM-DD origin/staging
+  git merge -s ours origin/main -m "chore: merge main back into staging"
+  git diff origin/staging --stat               # must be empty
+  ```
+
+  Open the PR into `staging` and merge it with **"Create a merge commit"**
+  (a squash would produce an empty commit and leave the divergence). Use
+  `-s ours` only once you have checked that `staging` already contains every
+  change of `main` (hotfixes are ports of PRs already on `staging`);
+  otherwise port the missing change to `staging` first. Examples: #101, #103.
+
+- Check before a release: `git log --oneline origin/staging..origin/main`
+  must be empty.
+
 CI (GitHub Actions, `.github/workflows/ci.yml`) runs lint, typecheck, tests
 and build on every push/PR to `main` and `staging`.
 
