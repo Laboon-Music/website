@@ -155,8 +155,7 @@ The public address shown on the site and in every e-mail footer is
 `contact@laboon-app.com` (`CONTACT_EMAIL`, `lib/site.ts`, a code constant, not
 an env variable). After changing it:
 
-- [ ] `npm run emails`, commit `emails/dist/listmonk/**` and `public/emails/auth/*.html`
-      (the auth e-mails are served by the site: they update with the deploy).
+- [ ] `npm run emails`, commit `emails/dist/listmonk/**`.
 - [ ] listmonk, **prod and staging**: reload every regenerated template
       (see [emails.md](features/emails.md)): `campaign.fr` / `campaign.en`,
       every `transactional/<email>.fr` / `.en`, and the opt-in system template

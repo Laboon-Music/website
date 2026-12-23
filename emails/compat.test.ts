@@ -5,7 +5,6 @@
 
 import { doIUseEmail } from "doiuse-email";
 import { describe, expect, it } from "vitest";
-import { AUTH_EMAILS } from "./auth";
 import { LISTMONK_EMAILS } from "./templates";
 import { LISTMONK_TRANSACTIONAL_EMAILS } from "./transactional";
 
@@ -46,7 +45,6 @@ const EMAILS = [
     name: `listmonk/transactional/${e.file}`,
     html: e.html,
   })),
-  ...AUTH_EMAILS.map((e) => ({ name: `auth/${e.file}`, html: e.html })),
 ];
 
 describe.each(EMAILS)("$name", ({ html }) => {
