@@ -16,7 +16,6 @@ readable in **light and dark mode** and on **phones**. French (informal "tu") an
 | Report alert         | `emails/dist/listmonk/report-alert.html`                                                                                   | Laboon API alert to the team for each new report (api#334), French only                                                                                                    |
 | Support report       | `emails/dist/listmonk/support-report.html`                                                                                 | Laboon API: message a user sends to the team from the app, "Signaler un problème" (api#362), French only                                                                   |
 | Admin access         | `emails/dist/listmonk/admin-access-{changed,alert}.html`                                                                   | Laboon API, when an owner disables, re-enables, removes an admin or changes their role (epic .github#24): to the admin, and an alert to every owner, French only           |
-| App auth mails       | `public/emails/auth/{confirmation,recovery,email_change}.html`                                                             | Sign-up confirmation, password reset, e-mail change, sent by the app's auth server (GoTrue)                                                                                |
 
 See [Put it in listmonk](#put-it-in-listmonk).
 
@@ -75,24 +74,9 @@ The website's newsletter signup and contact form send through listmonk ([listmon
 - **No tracking pixel** (`{{ TrackView }}` left out): no open tracking.
 - A campaign template must hold `{{ template "content" . }}` exactly once: it is where the body of the campaign goes.
 
-## Auth e-mails of the app (GoTrue)
-
-The Laboon auth server (Supabase GoTrue, on Coolify) sends the sign-up confirmation, the password reset and the e-mail
-change. It can only load a template **from a URL**, so the site serves them: `emails/auth.ts` → `npm run emails` →
-`public/emails/auth/*.html` (commit them, like `dist`). They are not indexed (`robots.txt`) and skip the language routing
-(`proxy.ts`).
-
-- One file holds both languages: English when the account's `legal_locale` (user metadata, set at sign-up) is `en`,
-  French otherwise. Variables are GoTrue's: `{{ .ConfirmationURL }}`, `{{ .Email }}`, `{{ .NewEmail }}`.
-- Subjects are plain strings in GoTrue (not translated), so they carry both languages. They are set in the auth service (`GOTRUE_MAILER_SUBJECTS_*`), not in this repository.
-- **Security:** GoTrue puts the recovery and confirmation links into whatever these files contain, so whoever can change `public/emails/auth/` can leak them. Treat these files, and the deployment of this site, as part of the account security: review every change to them, and keep the restricted deploy author.
-- Images always come from `https://www.laboon-app.com/brand/email/`.
-- Wiring (Coolify variables, per environment): see `documentation/COOLIFY_SUPABASE.md` in the app repository.
-- If GoTrue cannot load a template it silently sends its default English one: after a change, send a real test.
-
 ## Tests
 
-`emails/emails.test.ts`, `emails/transactional.test.ts`, `emails/auth.test.ts`, and `emails/compat.test.ts` for every
+`emails/emails.test.ts`, `emails/transactional.test.ts`, and `emails/compat.test.ts` for every
 generated e-mail:
 
 - **Client support**: each e-mail is checked against the [caniemail](https://www.caniemail.com) database

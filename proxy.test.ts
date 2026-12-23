@@ -61,8 +61,7 @@ describe("language routing", () => {
 describe("proxy matcher", () => {
   const matches = (path: string) => new RegExp(`^${config.matcher[0]}$`).test(path);
 
-  it("leaves the e-mail templates loaded by the auth server alone (no language rewrite)", () => {
-    expect(matches("/emails/auth/recovery.html")).toBe(false);
+  it("rewrites the pages", () => {
     expect(matches("/contact")).toBe(true);
   });
 
