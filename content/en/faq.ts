@@ -77,7 +77,7 @@ export const FAQ_CONTENT: typeof FrFaq = {
         {
           question: "I forgot my password, how do I get it back?",
           answer:
-            "On the sign-in screen, tap “Forgot password?” and enter your e-mail address: you get a link to choose a new one. Check your spam folder too. If you signed up with Google or Apple, you have no Laboon password: sign in again with the same service.",
+            "On the sign-in screen, tap “Forgot password?” and enter your e-mail address: you get a link to choose a new one. Check your spam folder too. If you signed up with Google or Apple, just sign in again with the same button.",
         },
         {
           question: "How do I delete my account?",
@@ -117,7 +117,7 @@ export const FAQ_CONTENT: typeof FrFaq = {
         {
           question: "How do I contact the team or report a bug?",
           answer:
-            "In the app: Profile > Settings, Help section > “Report a problem”. Pick a category (bug, suggestion, question, other) and write your message: it reaches us with the useful technical details (app version, phone, language), without your e-mail or the content of your conversations, so you have nothing else to explain. You can also use the [contact form](/contact).",
+            "In the app: Profile > Settings, Help section > “Report a problem”. Pick a category (bug, suggestion, question, other) and write your message. If you leave the technical information box ticked, it reaches us with what we need to understand the problem (app version, phone, language), without your e-mail or the content of your conversations: you have nothing else to explain. You can also use the [contact form](/contact).",
         },
       ],
     },

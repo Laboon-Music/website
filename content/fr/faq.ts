@@ -77,7 +77,7 @@ export const FAQ_CONTENT = {
         {
           question: "J'ai oublié mon mot de passe, comment le récupérer ?",
           answer:
-            "Sur l'écran de connexion, touche « Mot de passe oublié ? » et entre ton adresse e-mail : tu reçois un lien pour en choisir un nouveau. Pense à regarder dans tes spams. Si tu t'es inscrit·e avec Google ou Apple, tu n'as pas de mot de passe Laboon : reconnecte-toi avec le même service.",
+            "Sur l'écran de connexion, touche « Mot de passe oublié ? » et entre ton adresse e-mail : tu reçois un lien pour en choisir un nouveau. Pense à regarder dans tes spams. Si tu t'es inscrit·e avec Google ou Apple, reconnecte-toi simplement avec le même bouton.",
         },
         {
           question: "Comment supprimer mon compte ?",
@@ -117,7 +117,7 @@ export const FAQ_CONTENT = {
         {
           question: "Comment contacter l'équipe ou signaler un bug ?",
           answer:
-            "Dans l'appli : Profil > Réglages, rubrique Aide > « Signaler un problème ». Choisis une catégorie (bug, suggestion, question, autre) et écris ton message : il nous arrive avec les informations techniques utiles (version de l'appli, téléphone, langue), sans ton e-mail ni le contenu de tes conversations, donc tu n'as rien d'autre à expliquer. Tu peux aussi passer par le [formulaire de contact](/contact).",
+            "Dans l'appli : Profil > Réglages, rubrique Aide > « Signaler un problème ». Choisis une catégorie (bug, suggestion, question, autre) et écris ton message. Si tu laisses cochée la case des informations techniques, il nous arrive avec ce qu'il faut pour comprendre le problème (version de l'appli, téléphone, langue), sans ton e-mail ni le contenu de tes conversations : tu n'as rien d'autre à expliquer. Tu peux aussi passer par le [formulaire de contact](/contact).",
         },
       ],
     },
