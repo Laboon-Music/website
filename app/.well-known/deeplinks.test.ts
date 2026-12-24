@@ -20,6 +20,35 @@ describe("deep link association files", () => {
     ]);
   });
 
+  it("serves the iOS association for /confirm-email", async () => {
+    const { applinks } = await appleAssociation().json();
+    const paths = applinks.details[0].components.map((c: { "/": string }) => c["/"]);
+    expect(paths).toEqual(
+      expect.arrayContaining(["/reset-password", "/confirm-email", "/confirm-email/*"]),
+    );
+  });
+
+  it("lists only real SHA-256 fingerprints, Play app signing first", async () => {
+    const links: {
+      target: { package_name: string; sha256_cert_fingerprints: string[] };
+    }[] = await assetLinks().json();
+    const fingerprint = /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/;
+    for (const link of links) {
+      expect(link.target.sha256_cert_fingerprints.length).toBeGreaterThan(0);
+      for (const sha of link.target.sha256_cert_fingerprints)
+        expect(sha).toMatch(fingerprint);
+    }
+    const byPackage = Object.fromEntries(
+      links.map((l) => [l.target.package_name, l.target.sha256_cert_fingerprints]),
+    );
+    expect(byPackage["com.laboon.app"][0]).toMatch(/^1C:73:9F:0E/);
+    expect(byPackage["com.laboon.app.staging"][0]).toMatch(/^E1:94:60:BB/);
+    // The debug key never verifies the production app.
+    expect(byPackage["com.laboon.app"]).not.toContain(
+      byPackage["com.laboon.app.staging"].find((sha) => sha.startsWith("82:C0")),
+    );
+  });
+
   it("serves the Android asset links for both app flavors", async () => {
     const links = await assetLinks().json();
     expect(
