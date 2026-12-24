@@ -53,18 +53,22 @@ export async function legalMetadata(locale: Locale, slug: string): Promise<Metad
 /** Public page of a legal document, e.g. `<LegalPage locale="en" slug="cgu" />`. */
 export async function LegalPage({ locale, slug }: { locale: Locale; slug: string }) {
   const doc = await loadInForce(locale, slug);
+  const { ui } = getContent(locale);
   return (
     <LegalPageShell>
       {/* The API may answer in another language than the one asked (fallback). */}
       <div lang={doc.locale === locale ? undefined : doc.locale}>
         <LegalArticle doc={doc} />
       </div>
-      {/* Public page only: the app WebView embeds do not have it. */}
-      <p className="mt-8">
-        <TextLink href={`/${slug}/versions`}>
-          {getContent(locale).ui.legal.versionsLink}
-        </TextLink>
-      </p>
+      {/* Public page only: the app WebView embeds do not have these links. */}
+      <ul className="mt-8 space-y-2">
+        <li>
+          <TextLink href={`/${slug}/versions`}>{ui.legal.versionsLink}</TextLink>
+        </li>
+        <li>
+          <TextLink href="/securite-enfants">{ui.legal.childSafetyLink}</TextLink>
+        </li>
+      </ul>
     </LegalPageShell>
   );
 }

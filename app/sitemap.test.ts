@@ -35,6 +35,11 @@ describe("sitemap", () => {
     }
   });
 
+  it("lists the child safety standards page in both languages", () => {
+    expect(urls).toContain("https://www.laboon-app.com/securite-enfants");
+    expect(urls).toContain("https://www.laboon-app.com/en/securite-enfants");
+  });
+
   it("does not list the terms of sale (out of V1)", () => {
     expect(urls.some((u) => u.includes("cgv"))).toBe(false);
   });

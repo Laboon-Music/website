@@ -13,6 +13,7 @@ import { axeViolations } from "@/tests/axe";
 import { langParams } from "@/tests/params";
 import ContactPage from "./[lang]/contact/page";
 import SignupSentPage from "./[lang]/inscription-envoyee/page";
+import ChildSafetyPage from "./[lang]/securite-enfants/page";
 import Home from "./[lang]/page";
 
 // Automated accessibility checks (axe-core) of every kind of page, in both
@@ -71,6 +72,11 @@ describe.each(LOCALES)("accessibility (%s)", (locale) => {
 
   it("contact page", async () => {
     render(inLocale(locale, await ContactPage(langParams(locale))));
+    expect(await axeViolations()).toEqual([]);
+  });
+
+  it("child safety standards page", async () => {
+    render(inLocale(locale, await ChildSafetyPage(langParams(locale))));
     expect(await axeViolations()).toEqual([]);
   });
 

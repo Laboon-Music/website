@@ -91,6 +91,17 @@ describe.each(LEGAL_SLUGS)("public page /%s", (slug) => {
           })
           .getAttribute("href"),
       ).toBe(`${locale === "en" ? "/en" : ""}/${slug}/versions`);
+      // Link to the child safety standards (Google Play policy).
+      expect(
+        screen
+          .getByRole("link", {
+            name:
+              locale === "en"
+                ? "Child safety standards"
+                : "Normes de sécurité des enfants",
+          })
+          .getAttribute("href"),
+      ).toBe(`${locale === "en" ? "/en" : ""}/securite-enfants`);
     },
   );
 
@@ -131,6 +142,7 @@ describe("embed /legal/<slug>", () => {
     expect(screen.queryByRole("navigation")).toBeNull();
     expect(screen.queryByRole("contentinfo")).toBeNull();
     expect(screen.queryByRole("link", { name: /versions/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /sécurité des enfants/ })).toBeNull();
     const meta = await embed.generateMetadata(embedProps("fr", "cgu"));
     expect(meta.robots).toEqual(NOINDEX);
     expect(embed.revalidate).toBe(300);

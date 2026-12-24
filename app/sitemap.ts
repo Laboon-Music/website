@@ -19,6 +19,7 @@ const SITEMAP_PAGES: { path: string; priority: number }[] = [
   { path: "/guides", priority: 0.7 },
   ...GUIDE_SLUGS.map((slug) => ({ path: `/guides/${slug}`, priority: 0.7 })),
   ...LEGAL_SLUGS.map((slug) => ({ path: `/${slug}`, priority: 0.2 })),
+  { path: "/securite-enfants", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

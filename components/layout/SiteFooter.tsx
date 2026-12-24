@@ -28,6 +28,7 @@ export function SiteFooter({ children }: { children?: React.ReactNode }) {
       links: [
         { href: "/mentions-legales", label: ui.footer.legal },
         { href: "/confidentialite", label: ui.footer.privacy },
+        { href: "/securite-enfants", label: ui.footer.childSafety },
       ],
     },
     {

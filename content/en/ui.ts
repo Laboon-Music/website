@@ -24,6 +24,7 @@ export const UI: typeof FrUI = {
     guides: "Guides",
     legal: "Legal notice",
     privacy: "Privacy",
+    childSafety: "Child safety",
     copyright: "Laboon",
   },
 
@@ -172,6 +173,7 @@ export const UI: typeof FrUI = {
     backHome: "Back to home",
     fallbackTitle: "Legal document — Laboon",
     versionsLink: "See previous versions",
+    childSafetyLink: "Child safety standards",
     versionsTitle: "{title} — version history",
     versionsMetaTitle: "{title} — version history — {site}",
     versionLabel: "Version {version}",
