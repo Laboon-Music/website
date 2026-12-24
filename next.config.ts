@@ -44,16 +44,39 @@ const SECURITY_HEADERS = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+const APEX_HOST = "laboon-app.com";
+const WWW_ORIGIN = "https://www.laboon-app.com";
+
+export const APEX_REDIRECTS = [
+  {
+    source: "/",
+    has: [{ type: "host" as const, value: APEX_HOST }],
+    destination: `${WWW_ORIGIN}/`,
+    permanent: true,
+  },
+  {
+    source: "/:path((?!\\.well-known/).+)",
+    has: [{ type: "host" as const, value: APEX_HOST }],
+    destination: `${WWW_ORIGIN}/:path`,
+    permanent: true,
+  },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Inlines the (small) CSS in the HTML: no render-blocking stylesheet request.
   experimental: { inlineCss: true },
-  // The FAQ lives on the home page of each language; /faq/embed stays for the mobile app.
   async redirects() {
     return [
+      // The FAQ lives on the home page of each language; /faq/embed stays for the mobile app.
       { source: "/faq", destination: "/#faq", permanent: true },
       { source: "/en/faq", destination: "/en#faq", permanent: true },
+      // www is the site's address, but laboon-app.com must answer /.well-known/ itself:
+      // Apple and Android refuse a redirect when they verify the app links that the
+      // e-mails open (https://laboon-app.com/confirm-email?code=…). Vercel serves the
+      // apex domain without its own redirect; every other path goes to www here.
+      ...APEX_REDIRECTS,
     ];
   },
   async headers() {
