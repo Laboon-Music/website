@@ -4,13 +4,14 @@ The texts of the home page and the site-wide texts are kept in two plain
 files, separate from the code, so they can be changed safely without
 touching the layout.
 
-| File                          | Contains                                                                                                 |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `content/<lang>/home.ts`      | Home page: menu, hero, manifesto, values (cards), steps, final call to action, signup form, pause button |
-| `content/<lang>/faq.ts`       | FAQ (website and mobile app): questions and answers, grouped by theme                                    |
-| `content/<lang>/guides/`      | Guides "Comment monter un groupe"… : one file per guide ([guides.md](features/guides.md))                |
-| `content/<lang>/instruments/` | Pages "Trouver un batteur"… : one file per page ([instrument-pages.md](features/instrument-pages.md))    |
-| `content/<lang>/site.ts`      | Browser tab title, Google description, text shown when the link is shared                                |
+| File                             | Contains                                                                                                 |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `content/<lang>/home.ts`         | Home page: menu, hero, manifesto, values (cards), steps, final call to action, signup form, pause button |
+| `content/<lang>/faq.ts`          | FAQ (website and mobile app): questions and answers, grouped by theme                                    |
+| `content/<lang>/guides/`         | Guides "Comment monter un groupe"… : one file per guide ([guides.md](features/guides.md))                |
+| `content/<lang>/instruments/`    | Pages "Trouver un batteur"… : one file per page ([instrument-pages.md](features/instrument-pages.md))    |
+| `content/<lang>/child-safety.ts` | Page "Normes de sécurité des enfants" ([child-safety.md](features/child-safety.md))                      |
+| `content/<lang>/site.ts`         | Browser tab title, Google description, text shown when the link is shared                                |
 
 Other texts: forms (`components/newsletter/SignupForm.tsx`,
 `components/contact/ContactForm.tsx`), contact subjects (`lib/contact.ts`),

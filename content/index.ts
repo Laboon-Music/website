@@ -2,11 +2,13 @@
 // `getContent(locale)`; client components get the interface texts through
 // `useUi()` (components/i18n). See docs/features/i18n.md.
 
+import { CHILD_SAFETY as EN_CHILD_SAFETY } from "./en/child-safety";
 import { FAQ_CONTENT as EN_FAQ } from "./en/faq";
 import { GUIDES as EN_GUIDES } from "./en/guides";
 import { HOME_CONTENT as EN_HOME } from "./en/home";
 import { INSTRUMENTS as EN_INSTRUMENTS } from "./en/instruments";
 import { SITE_CONTENT as EN_SITE } from "./en/site";
+import { CHILD_SAFETY as FR_CHILD_SAFETY } from "./fr/child-safety";
 import { FAQ_CONTENT as FR_FAQ } from "./fr/faq";
 import { GUIDES as FR_GUIDES } from "./fr/guides";
 import { HOME_CONTENT as FR_HOME } from "./fr/home";
@@ -24,6 +26,7 @@ const CONTENT = {
     ui: FR_UI,
     instruments: FR_INSTRUMENTS,
     guides: FR_GUIDES,
+    childSafety: FR_CHILD_SAFETY,
   },
   en: {
     home: EN_HOME,
@@ -32,6 +35,7 @@ const CONTENT = {
     ui: EN_UI,
     instruments: EN_INSTRUMENTS,
     guides: EN_GUIDES,
+    childSafety: EN_CHILD_SAFETY,
   },
 } satisfies Record<Locale, unknown>;
 

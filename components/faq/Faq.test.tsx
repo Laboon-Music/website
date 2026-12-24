@@ -93,3 +93,31 @@ describe.each(LOCALES)("Faq (%s)", (locale) => {
     }
   });
 });
+
+describe("FAQ content", () => {
+  const fr = getContent("fr").faq;
+  const en = getContent("en").faq;
+  const support = (faq: typeof fr, title: string) =>
+    faq.groups.find((g) => g.title === title)?.items ?? [];
+
+  it("has the ten support answers of the app's Help screen, in French and English", () => {
+    expect(support(fr, "Aide et assistance")).toHaveLength(10);
+    expect(support(en, "Help and support")).toHaveLength(10);
+  });
+
+  it("has the same groups and number of questions in both languages", () => {
+    expect(en.groups.map((g) => g.items.length)).toEqual(
+      fr.groups.map((g) => g.items.length),
+    );
+  });
+
+  it("points to the in-app report form and to the contact form", () => {
+    const contact = (items: { answer: string }[]) => items.at(-1)?.answer ?? "";
+    expect(contact(support(fr, "Aide et assistance"))).toMatch(
+      /« Signaler un problème ».*\(\/contact\)/,
+    );
+    expect(contact(support(en, "Help and support"))).toMatch(
+      /“Report a problem”.*\(\/contact\)/,
+    );
+  });
+});

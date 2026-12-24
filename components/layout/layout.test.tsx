@@ -37,6 +37,10 @@ describe("PageShell", () => {
       "href",
       "/confidentialite",
     );
+    expect(screen.getByRole("link", { name: "Sécurité des enfants" })).toHaveAttribute(
+      "href",
+      "/securite-enfants",
+    );
     expect(screen.getByRole("link", { name: "Trouver des musiciens" })).toHaveAttribute(
       "href",
       "/trouver-des-musiciens",

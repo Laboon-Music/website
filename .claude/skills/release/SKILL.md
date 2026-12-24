@@ -17,6 +17,10 @@ it**. Merging stays with the user — never merge the release PR yourself.
 - A release PR already open (`gh pr list --repo Laboon-Music/website
 --base main --head staging --state open`)? Show its URL and offer to refresh
   its description instead of opening a second one.
+- `main` has commits `staging` lacks (`git log --oneline
+origin/staging..origin/main` not empty: a hotfix or a squashed release)?
+  The release PR will conflict. Stop and propose the sync PR first
+  ([deployment.md](../../../docs/deployment.md#keep-main-and-staging-sharing-history)).
 - Staging health — report, don't block, but flag anything not green:
   - CI on the `staging` tip: `gh run list --repo Laboon-Music/website
 --branch staging --limit 1 --json status,conclusion`.
