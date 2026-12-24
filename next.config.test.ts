@@ -48,4 +48,24 @@ describe("security headers", () => {
       ]),
     );
   });
+
+  it("sends the apex domain to www except /.well-known/", async () => {
+    // @ts-expect-error -- Next.js ships its compiled path-to-regexp without types.
+    const { pathToRegexp } = await import("next/dist/compiled/path-to-regexp");
+    const redirects = await nextConfig.redirects!();
+    const apex = redirects.filter((r) =>
+      r.has?.some((h) => h.type === "host" && h.value === "laboon-app.com"),
+    );
+    const matches = (path: string) =>
+      apex.some((r) => (pathToRegexp(r.source) as RegExp).test(path));
+    expect(matches("/")).toBe(true);
+    expect(matches("/confirm-email")).toBe(true);
+    expect(matches("/en/legal/privacy")).toBe(true);
+    expect(matches("/.well-known/assetlinks.json")).toBe(false);
+    expect(matches("/.well-known/apple-app-site-association")).toBe(false);
+    for (const r of apex) {
+      expect(r.permanent).toBe(true);
+      expect(r.destination.startsWith("https://www.laboon-app.com/")).toBe(true);
+    }
+  });
 });

@@ -25,6 +25,14 @@ const AASA = {
             "/": "/reset-password/*",
             comment: "Match any subpath of /reset-password",
           },
+          {
+            "/": "/confirm-email",
+            comment: "Open the Laboon app for the e-mail confirmation deeplink",
+          },
+          {
+            "/": "/confirm-email/*",
+            comment: "Match any subpath of /confirm-email",
+          },
         ],
       },
     ],
