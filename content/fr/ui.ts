@@ -24,6 +24,7 @@ export const UI = {
     guides: "Guides",
     legal: "Mentions légales",
     privacy: "Confidentialité",
+    childSafety: "Sécurité des enfants",
     copyright: "Laboon",
   },
 
@@ -175,6 +176,7 @@ export const UI = {
     backHome: "Retour à l’accueil",
     fallbackTitle: "Document légal — Laboon",
     versionsLink: "Voir les versions précédentes",
+    childSafetyLink: "Normes de sécurité des enfants",
     versionsTitle: "{title} — historique des versions",
     versionsMetaTitle: "{title} — historique des versions — {site}",
     versionLabel: "Version {version}",

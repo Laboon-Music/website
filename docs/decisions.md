@@ -236,3 +236,11 @@ changes the stack, the architecture or a convention.
 - **Legal texts are not in this repo**: their address is set in the back office (Laboon-Music/backoffice#231); the test
   fixtures follow the published texts.
 - **`CONTACT_TO_EMAIL` unchanged**: it is the inbox receiving the contact form, not a public address.
+
+## 2026-12-24 — Child safety standards as a static page in the repo
+
+- **`/securite-enfants` is a static page** (`content/<lang>/child-safety.ts`), not a legal document from the back
+  office: it is a policy statement required by Google Play (Child Safety Standards), not a versioned contract users
+  accept, so it needs no versions; and being static, it is always up when Google checks the declared URL.
+- **Linked from the footer and from every public legal page** (`LegalPage`), since the legal texts themselves come from
+  the API. The CSAE clause in the code of conduct follows in the next version of the legal documents (back office).

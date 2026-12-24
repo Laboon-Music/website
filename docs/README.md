@@ -36,6 +36,7 @@ link association files).
 | Anti-bot protection                                 | both forms                                                                  | [antibot.md](features/antibot.md)                     |
 | Social links (Instagram, Facebook)                  | footer, contact, confirmation                                               | [social-links.md](features/social-links.md)           |
 | Legal documents (+ app WebView embed)               | `/cgu`, `/charte`, `/confidentialite`, `/mentions-legales`, `/legal/[slug]` | [legal-documents.md](features/legal-documents.md)     |
+| Child safety standards (Google Play policy)         | `/securite-enfants`                                                         | [child-safety.md](features/child-safety.md)           |
 | Account links (password reset, e-mail confirmation) | `/reset-password`, `/confirm-email`                                         | [account-links.md](features/account-links.md)         |
 | Deep links (iOS / Android)                          | `/.well-known/*`                                                            | [deep-links.md](features/deep-links.md)               |
 | Instrument pages (SEO guides "Trouver un batteur"…) | `/trouver-des-musiciens`, `/trouver-des-musiciens/[instrument]`             | [instrument-pages.md](features/instrument-pages.md)   |

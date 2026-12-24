@@ -27,8 +27,8 @@ Each public page ends with a link "Voir les versions précédentes" / "See previ
 `GET /v1/legal/documents/{slug}/versions?locale=` (`fetchLegalVersions`); **the API never lists a draft, a cancelled or
 a scheduled version, and the page shows exactly what it receives** (tested). Links are built from the slug and the
 number, never from the API's `url` field, so a link never leaves the site. Unknown slug (outside `LEGAL_SLUGS`, checked
-before any call) or nothing to list: 404; API failure: HTTP 500, like the other pages. The embeds used by the app
-WebView have no such link. The history pages are not in the sitemap (secondary pages, reached from the document).
+before any call) or nothing to list: 404; API failure: HTTP 500, like the other pages. Below it, a link to the [child safety standards](child-safety.md) (`/securite-enfants`). The embeds used by the
+app WebView have neither link. The history pages are not in the sitemap (secondary pages, reached from the document).
 
 ## Code
 
