@@ -1,3 +1,4 @@
+import { cityLinks } from "@/components/cities/city-links";
 import { GuideArticle, GuideHub } from "@/components/guides/GuideTemplate";
 import { getContent } from "@/content";
 import type { InstrumentSlug } from "@/content/fr/instruments";
@@ -39,17 +40,19 @@ export function InstrumentPage({
       ]}
       content={instruments[slug]}
       faqTitle={ui.instruments.faqTitle}
-      related={{
-        id: "autres-musiciens",
-        title: ui.instruments.othersTitle,
-        links: [
-          ...others.map((s) => ({
-            href: instrumentPath(s),
-            label: instruments[s].linkLabel,
-          })),
-          { href: instrumentPath(), label: ui.instruments.allLink },
-        ],
-      }}
+      related={[
+        {
+          id: "autres-musiciens",
+          title: ui.instruments.othersTitle,
+          links: [
+            ...others.map((s) => ({
+              href: instrumentPath(s),
+              label: instruments[s].linkLabel,
+            })),
+            { href: instrumentPath(), label: ui.instruments.allLink },
+          ],
+        },
+      ]}
     />
   );
 }
@@ -67,6 +70,11 @@ export function InstrumentsHub({ locale }: { locale: Locale }) {
         label: instruments[s].linkLabel,
         summary: instruments[s].summary,
       }))}
+      related={{
+        id: "villes",
+        title: ui.cities.hubTitle,
+        links: cityLinks(locale),
+      }}
     />
   );
 }

@@ -36,6 +36,7 @@ export const REHEARSAL_ROOM: GuidePageContent = {
       paragraphs: [
         "Commence par une recherche « studio de répétition » suivie du nom de ta ville sur une carte en ligne, et lis les avis : ils parlent vite de l’état du matériel et de l’isolation.",
         "Regarde aussi le site de ta mairie, des MJC et des salles de concert de ta région : beaucoup ont des studios ouverts aux groupes amateurs. Enfin, demande autour de toi : magasins de musique, écoles, autres musiciens. Les locaux partagés se transmettent surtout de bouche à oreille.",
+        "On a déjà repéré des studios à [Paris](/trouver-des-musiciens/ville/paris), [Lyon](/trouver-des-musiciens/ville/lyon), [Marseille](/trouver-des-musiciens/ville/marseille), [Toulouse](/trouver-des-musiciens/ville/toulouse), [Nantes](/trouver-des-musiciens/ville/nantes), [Bordeaux](/trouver-des-musiciens/ville/bordeaux), [Lille](/trouver-des-musiciens/ville/lille), [Strasbourg](/trouver-des-musiciens/ville/strasbourg), [Montpellier](/trouver-des-musiciens/ville/montpellier) et [Rennes](/trouver-des-musiciens/ville/rennes).",
       ],
     },
     {

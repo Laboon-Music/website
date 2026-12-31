@@ -21,7 +21,7 @@ On the home page only:
   site name shown above results only there.
 - `FAQPage` — `components/faq/FaqJsonLd.tsx`, built from `content/<lang>/faq.ts`.
 
-On the musicians hub, the instrument pages, the guides hub and the guides:
+On the musicians hub, the instrument pages, the city pages, the guides hub and the guides:
 
 - `BreadcrumbList` — `breadcrumbStructuredData()` in `lib/structured-data.ts`, rendered by the
   shared guide template (`components/guides/GuideTemplate.tsx`). Google shows the trail
@@ -54,7 +54,7 @@ URL, because some apps (WhatsApp, LinkedIn) do not follow a redirect to fetch an
 
 ## sitemap.xml (`app/sitemap.ts`)
 
-`/`, `/contact`, the musicians hub and every instrument page ([instrument-pages.md](instrument-pages.md)), the guides hub and every guide ([guides.md](guides.md)) every legal document (`LEGAL_SLUGS` in `lib/legal-slugs.ts`) and the child safety standards page ([child-safety.md](child-safety.md)).
+`/`, `/contact`, the musicians hub and every instrument page ([instrument-pages.md](instrument-pages.md)), every city page ([city-pages.md](city-pages.md)), the guides hub and every guide ([guides.md](guides.md)) every legal document (`LEGAL_SLUGS` in `lib/legal-slugs.ts`) and the child safety standards page ([child-safety.md](child-safety.md)).
 **Add every new public page here.**
 
 ## Search Console
