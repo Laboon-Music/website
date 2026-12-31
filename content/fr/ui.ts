@@ -156,6 +156,21 @@ export const UI = {
     },
   },
 
+  // City pages ("Trouver des musiciens à Lyon"): {city} is replaced by the city's name.
+  cities: {
+    faqTitle: "Questions fréquentes",
+    hubTitle: "Musiciens, studios et scènes par ville",
+    laboonTitle: "Trouver des musiciens à {city} avec Laboon",
+    laboonParagraphs: [
+      "Laboon met les musiciens en relation selon l’instrument, le style, le niveau et la distance. Tu cherches un batteur, une bassiste ou un groupe à {city} ? L’appli te montrera les profils qui collent à ton projet.",
+      "Elle est en préparation : inscris-toi juste en dessous pour être prévenu·e du lancement, ou pour tester la bêta en avant-première.",
+    ],
+    musiciansTitle: "Tu cherches quel musicien ?",
+    othersTitle: "Tu joues dans une autre ville ?",
+    sources:
+      "Lieux vérifiés en décembre 2026 sur leurs propres sites ; vérifie les horaires et les programmes avant de te déplacer. Une partie des lieux a été repérée grâce à [OpenStreetMap](https://www.openstreetmap.org/copyright), © ses contributeurs, licence ODbL. Une erreur ou un lieu à ajouter ? [Écris-nous](/contact).",
+  },
+
   guides: {
     faqTitle: "Questions fréquentes",
     othersTitle: "Nos autres guides",

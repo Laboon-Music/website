@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { CITY_SLUGS } from "@/content/fr/cities";
 import { GUIDE_SLUGS } from "@/content/fr/guides";
 import { INSTRUMENT_SLUGS } from "@/content/fr/instruments";
 import { LEGAL_SLUGS } from "@/lib/legal-slugs";
@@ -14,6 +15,10 @@ const SITEMAP_PAGES: { path: string; priority: number }[] = [
   { path: "/trouver-des-musiciens", priority: 0.8 },
   ...INSTRUMENT_SLUGS.map((slug) => ({
     path: `/trouver-des-musiciens/${slug}`,
+    priority: 0.8,
+  })),
+  ...CITY_SLUGS.map((slug) => ({
+    path: `/trouver-des-musiciens/ville/${slug}`,
     priority: 0.8,
   })),
   { path: "/guides", priority: 0.7 },

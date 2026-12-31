@@ -49,6 +49,7 @@ instrument page must point to an existing slug (tested).
 
 - **Hub** `/trouver-des-musiciens`: title, lede, one card per page (`linkLabel` + `summary`) in the order of
   `INSTRUMENTS`, then the signup form.
+- **City pages**: the hub also lists the [city pages](city-pages.md), under the instrument cards.
 - **Cross-links**: every instrument page ends with a "Tu cherches un autre musicien ?" list linking to all the other
   pages and to the hub, so Google (and visitors) reach every page.
 - **Footer**: "Trouver des musiciens" link to the hub on every page of the site (`SiteFooter`).

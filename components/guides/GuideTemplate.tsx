@@ -26,6 +26,24 @@ export const SIGNUP_ID = "inscription";
 /** A link to another page, with an optional sentence (shown on hubs). */
 export type GuideLink = { href: string; label: string; summary?: string };
 
+/** A titled list of links; `id` must be unique on the site's pages. */
+export type LinkGroup = { id: string; title: string; links: GuideLink[] };
+
+function RelatedLinks({ id, title, links }: LinkGroup) {
+  return (
+    <nav aria-labelledby={id} className="mt-14 sm:mt-20">
+      <SectionTitle id={id}>{frenchSpacing(title)}</SectionTitle>
+      <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[17px]">
+        {links.map((link) => (
+          <li key={link.href}>
+            <TextLink href={link.href}>{link.label}</TextLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 /** Frame shared by hubs and articles: header block, content, signup panel. */
 function GuideLayout({
   locale,
@@ -79,6 +97,7 @@ export function GuideArticle({
   locale,
   breadcrumb,
   content,
+  note,
   faqTitle,
   related,
 }: {
@@ -86,8 +105,10 @@ export function GuideArticle({
   breadcrumb: Crumb[];
   content: GuidePageContent;
   faqTitle: string;
-  /** Links at the end of the page; `id` must be unique on the site's pages. */
-  related: { id: string; title: string; links: GuideLink[] };
+  /** Small text under the sections, e.g. the sources of the page. */
+  note?: string;
+  /** Lists of links at the end of the page. */
+  related: LinkGroup[];
 }) {
   return (
     <GuideLayout
@@ -118,6 +139,11 @@ export function GuideArticle({
           </Card>
         ))}
       </div>
+      {note && (
+        <p className="mt-6 text-[15px] leading-[1.6]">
+          <RichText text={note} />
+        </p>
+      )}
 
       <section className="mt-14 sm:mt-20">
         <SectionTitle>{faqTitle}</SectionTitle>
@@ -132,16 +158,9 @@ export function GuideArticle({
         </div>
       </section>
 
-      <nav aria-labelledby={related.id} className="mt-14 sm:mt-20">
-        <SectionTitle id={related.id}>{frenchSpacing(related.title)}</SectionTitle>
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[17px]">
-          {related.links.map((link) => (
-            <li key={link.href}>
-              <TextLink href={link.href}>{link.label}</TextLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {related.map((group) => (
+        <RelatedLinks key={group.id} {...group} />
+      ))}
     </GuideLayout>
   );
 }
@@ -152,11 +171,14 @@ export function GuideHub({
   breadcrumb,
   texts,
   pages,
+  related,
 }: {
   locale: Locale;
   breadcrumb: Crumb[];
   texts: { title: string; lede: string; signupTitle: string; signupText: string };
   pages: GuideLink[];
+  /** A list of links under the cards. */
+  related?: LinkGroup;
 }) {
   return (
     <GuideLayout
@@ -178,6 +200,7 @@ export function GuideHub({
           </li>
         ))}
       </ul>
+      {related && <RelatedLinks {...related} />}
     </GuideLayout>
   );
 }

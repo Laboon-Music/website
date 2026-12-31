@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { getContent } from "@/content";
+import { CITY_SLUGS } from "@/content/fr/cities";
 import { INSTRUMENT_SLUGS } from "@/content/fr/instruments";
 import { LOCALES, type Locale } from "@/lib/i18n";
 import { frenchSpacing as typo } from "@/lib/typography";
@@ -24,7 +25,7 @@ async function renderHub(locale: Locale) {
 }
 
 describe.each(LOCALES)("musicians hub in %s", (locale) => {
-  const { ui, instruments } = getContent(locale);
+  const { ui, instruments, cities } = getContent(locale);
   const prefix = locale === "en" ? "/en" : "";
 
   it("links to every instrument page, with its summary", async () => {
@@ -35,6 +36,16 @@ describe.each(LOCALES)("musicians hub in %s", (locale) => {
     for (const slug of INSTRUMENT_SLUGS) {
       const link = screen.getByRole("link", { name: typo(instruments[slug].linkLabel) });
       expect(link).toHaveAttribute("href", `${prefix}/trouver-des-musiciens/${slug}`);
+    }
+  });
+
+  it("links to every city page", async () => {
+    await renderHub(locale);
+    for (const slug of CITY_SLUGS) {
+      expect(screen.getByRole("link", { name: cities[slug].linkLabel })).toHaveAttribute(
+        "href",
+        `${prefix}/trouver-des-musiciens/ville/${slug}`,
+      );
     }
   });
 

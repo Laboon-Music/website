@@ -34,15 +34,17 @@ export function GuidePage({ locale, slug }: { locale: Locale; slug: GuideSlug })
       ]}
       content={guides[slug]}
       faqTitle={ui.guides.faqTitle}
-      related={{
-        id: "autres-guides",
-        title: ui.guides.othersTitle,
-        links: [
-          ...others.map((s) => ({ href: guidePath(s), label: guides[s].linkLabel })),
-          { href: guidePath(), label: ui.guides.allLink },
-          { href: instrumentPath(), label: ui.guides.musiciansLink },
-        ],
-      }}
+      related={[
+        {
+          id: "autres-guides",
+          title: ui.guides.othersTitle,
+          links: [
+            ...others.map((s) => ({ href: guidePath(s), label: guides[s].linkLabel })),
+            { href: guidePath(), label: ui.guides.allLink },
+            { href: instrumentPath(), label: ui.guides.musiciansLink },
+          ],
+        },
+      ]}
     />
   );
 }

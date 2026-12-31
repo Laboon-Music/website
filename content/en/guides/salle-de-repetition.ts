@@ -38,6 +38,7 @@ export const REHEARSAL_ROOM: GuidePageContent = {
       paragraphs: [
         "Start by searching “rehearsal studio” and the name of your town on an online map, and read the reviews: they quickly tell you about the state of the gear and the soundproofing.",
         "Also check the websites of your town hall, community centres and local music venues: many have studios open to amateur bands. Finally, ask around: music shops, schools, other musicians. Shared rooms are mostly passed on by word of mouth.",
+        "We have already picked out studios in [Paris](/trouver-des-musiciens/ville/paris), [Lyon](/trouver-des-musiciens/ville/lyon), [Marseille](/trouver-des-musiciens/ville/marseille), [Toulouse](/trouver-des-musiciens/ville/toulouse), [Nantes](/trouver-des-musiciens/ville/nantes), [Bordeaux](/trouver-des-musiciens/ville/bordeaux), [Lille](/trouver-des-musiciens/ville/lille), [Strasbourg](/trouver-des-musiciens/ville/strasbourg), [Montpellier](/trouver-des-musiciens/ville/montpellier) and [Rennes](/trouver-des-musiciens/ville/rennes).",
       ],
     },
     {

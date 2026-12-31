@@ -244,3 +244,13 @@ changes the stack, the architecture or a convention.
   accept, so it needs no versions; and being static, it is always up when Google checks the declared URL.
 - **Linked from the footer and from every public legal page** (`LegalPage`), since the legal texts themselves come from
   the API. The CSAE clause in the code of conduct follows in the next version of the legal documents (back office).
+
+## 2026-12-31 — City pages with public places
+
+- **Places of the city pages are visible without an account**: an exception, accepted by the owner, to the venue
+  directory's rule (no venue data on the web). Limited to a few public places per city, with their name, district,
+  website and what they offer; nothing about members.
+- **Places are written in the repo** (`content/places/`), not read from the API: each one is checked by hand on its own
+  website, and the pages stay static. To revisit if the number of cities grows.
+- **One page per city, no instrument × city pages**: without local ads they would be near-identical doorway pages. To
+  reconsider once the app has ads to show ([website#118](https://github.com/Laboon-Music/website/issues/118)).

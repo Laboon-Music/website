@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { CITY_SLUGS } from "@/content/fr/cities";
 import { GUIDE_SLUGS } from "@/content/fr/guides";
 import { INSTRUMENT_SLUGS } from "@/content/fr/instruments";
 import { LEGAL_SLUGS } from "@/lib/legal-slugs";
@@ -18,6 +19,14 @@ describe("sitemap", () => {
       expect(urls).toContain(
         `https://www.laboon-app.com/en/trouver-des-musiciens/${slug}`,
       );
+    }
+  });
+
+  it("lists every city page in both languages", () => {
+    for (const slug of CITY_SLUGS) {
+      const path = `trouver-des-musiciens/ville/${slug}`;
+      expect(urls).toContain(`https://www.laboon-app.com/${path}`);
+      expect(urls).toContain(`https://www.laboon-app.com/en/${path}`);
     }
   });
 

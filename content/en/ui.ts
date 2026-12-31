@@ -153,6 +153,21 @@ export const UI: typeof FrUI = {
     },
   },
 
+  // City pages ("Find musicians in Lyon"): {city} is replaced by the city's name.
+  cities: {
+    faqTitle: "Frequently asked questions",
+    hubTitle: "Musicians, studios and stages by city",
+    laboonTitle: "Find musicians in {city} with Laboon",
+    laboonParagraphs: [
+      "Laboon connects musicians by instrument, style, level and distance. Looking for a drummer, a bass player or a band in {city}? The app will show you the profiles that fit your project.",
+      "It is on its way: sign up just below to hear about the launch, or to try the beta early.",
+    ],
+    musiciansTitle: "Which musician are you looking for?",
+    othersTitle: "Playing in another city?",
+    sources:
+      "Places checked in December 2026 on their own websites; check opening times and programmes before you go. Some places were found thanks to [OpenStreetMap](https://www.openstreetmap.org/copyright), © its contributors, ODbL licence. Something wrong or missing? [Write to us](/contact).",
+  },
+
   guides: {
     faqTitle: "Frequently asked questions",
     othersTitle: "More guides",
